@@ -109,7 +109,7 @@
     @media (max-width: 640px) { .form-row-2 { grid-template-columns: 1fr; } }
     .form-group { margin-bottom: 0.9rem; }
     label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.35rem; }
-    label.chk { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 6px 0 0; cursor: pointer; font-size: 0.84rem; }
+    label.chk { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 6px 0 0; cursor: pointer; font-size: 0.82rem; }
     input[type="text"], input[type="email"], input[type="date"], input[type="number"], input[type="url"], select, textarea {
       width: 100%;
       padding: 0.52rem 0.7rem;
@@ -119,7 +119,7 @@
       font-family: inherit;
       background: #fff;
     }
-    input[type="color"] { width: 52px; height: 36px; border: 1px solid #bbc5d4; border-radius: 6px; background: transparent; cursor: pointer; }
+    input[type="color"] { width: 46px; height: 32px; border: 1px solid #bbc5d4; border-radius: 6px; background: transparent; cursor: pointer; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
     textarea { min-height: 82px; resize: vertical; }
     .row { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
@@ -281,7 +281,7 @@
     }
     .photo-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -344,11 +344,19 @@
       color: #92400e;
       margin-bottom: 3px;
     }
-    .gallery-tpl-select {
+    .gallery-tpl-select, .gallery-text-mode-select {
       padding: 0.32rem 0.45rem !important;
       font-size: 0.78rem !important;
       border-color: #f59e0b !important;
       background: #ffffff !important;
+      margin-bottom: 5px;
+    }
+    .gallery-custom-text {
+      min-height: 54px !important;
+      font-size: 0.78rem !important;
+      padding: 0.35rem 0.5rem !important;
+      border-color: #93c5fd !important;
+      margin-top: 2px;
     }
     .thumb-card .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; font-weight: 700; }
     .thumb-card .photo-label-input {
@@ -550,7 +558,6 @@
       border-color: #dc2626;
     }
 
-    /* Full-Screen Image Stage with Prev/Next Buttons & Floating Exit Pill */
     .modal-stage {
       position: relative;
       flex: 1;
@@ -760,7 +767,7 @@
         </div>
 
         <div class="form-group">
-          <label for="descInput">Description / Caption</label>
+          <label for="descInput">Main Event Description / Write-Up</label>
           <textarea id="descInput" placeholder="Generated AI text will appear here, or type directly..." required></textarea>
         </div>
 
@@ -770,7 +777,7 @@
               <img id="existingMediaThumb" alt="Current Photo" />
               <div>
                 <strong id="existingMediaText">Current published photo(s) kept automatically.</strong>
-                <div style="font-size:0.76rem;">Click "Regenerate Poster / Edit Collage Selection" to choose templates per photo, or edit labels below.</div>
+                <div style="font-size:0.76rem;">Click "Regenerate Poster / Edit Collage Selection" to choose templates or text per photo, or edit labels below.</div>
               </div>
             </div>
             <div class="row">
@@ -782,9 +789,9 @@
         </div>
 
         <div class="form-group" id="dropZone">
-          <label for="files">Upload Photos (1–10 photos — tick which photos go into the Cover Collage; unticked photos can each use their own template)</label>
+          <label for="files">Upload Photos (1–10 photos — tick which photos go into the Cover Collage; unticked photos can each use their own template &amp; text)</label>
           <input id="files" type="file" accept="image/*" multiple />
-          <div class="note">Select multiple photos at once or drag files onto this panel. Unticked "Gallery Only" photos let you choose an individual preset template and preview each one before publishing.</div>
+          <div class="note">Unticked "Gallery Only" photos let you choose an individual preset template, include or exclude write-up text, or enter custom text per photo and preview each slide.</div>
 
           <div id="collageStudio" class="collage-studio hidden">
             <div class="studio-grid">
@@ -870,14 +877,15 @@
                 <label class="chk"><input id="showFooterStrip" type="checkbox" checked /> Include NSTI Calicut footer bar</label>
               </div>
               <div>
-                <label>8. Custom Colors &amp; Reset</label>
+                <label>8. Text &amp; Custom Colors</label>
+                <label class="chk" style="margin-top:0; margin-bottom:6px;"><input id="includeCoverText" type="checkbox" checked /> Include write-up text on Cover</label>
                 <div class="row">
-                  <div><span style="font-size:0.72rem; color:var(--muted);">Frame</span><br><input id="gapColor" type="color" value="#ffffff" /></div>
-                  <div><span style="font-size:0.72rem; color:var(--muted);">Accent</span><br><input id="bandColor" type="color" value="#0f294a" /></div>
-                  <div><span style="font-size:0.72rem; color:var(--muted);">Text</span><br><input id="labelColor" type="color" value="#ffffff" /></div>
+                  <div><span style="font-size:0.7rem; color:var(--muted);">Frame</span><br><input id="gapColor" type="color" value="#ffffff" /></div>
+                  <div><span style="font-size:0.7rem; color:var(--muted);">Accent</span><br><input id="bandColor" type="color" value="#0f294a" /></div>
+                  <div><span style="font-size:0.7rem; color:var(--muted);">Text</span><br><input id="labelColor" type="color" value="#ffffff" /></div>
                 </div>
-                <div class="row" style="margin-top:8px;">
-                  <button type="button" class="btn-mini" id="resetStudioBtn">Reset Framing</button>
+                <div class="row" style="margin-top:6px;">
+                  <button type="button" class="btn-mini" id="resetStudioBtn">Reset</button>
                   <button type="button" class="btn-mini danger" id="clearPhotosBtn">Remove All</button>
                 </div>
               </div>
@@ -904,7 +912,7 @@
               </div>
             </div>
 
-            <p class="note"><b>Per-Photo Templates &amp; Preview:</b> Untick <b>Include in Collage / Cover</b> on any photo to assign it a separate Preset Template and click <b>Preview</b> to inspect its slide.</p>
+            <p class="note"><b>Independent Slide Controls:</b> Untick <b>Include in Collage / Cover</b> on any photo to choose its own template, toggle or edit its write-up text, and click <b>Preview</b>.</p>
             <div id="photoList" class="photo-list"></div>
           </div>
         </div>
@@ -1186,6 +1194,8 @@
             label: preservedPhotoLabels[i] || "",
             inCollage: true,
             galleryStyle: "inherit",
+            textMode: "main",
+            customText: "",
             full: { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight },
             fx: 0.5,
             fy: 0.5,
@@ -1201,7 +1211,7 @@
         $("collageStudio").classList.remove("hidden");
         draw();
         renderThumbs();
-        showToast("Photos loaded! Untick any photo to assign it a custom template & preview it.", 6500);
+        showToast("Photos loaded! Untick any photo to choose its template & text options.", 6500);
       } catch (err) {
         alert("Could not load saved photos into studio: " + err.message);
       } finally {
@@ -1374,6 +1384,17 @@
       return $("posterStyle").value;
     }
 
+    function getEffectiveDescriptionForPreview() {
+      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
+        const p = photos[previewPhotoIdx];
+        const mode = p.textMode || "main";
+        if (mode === "none") return "";
+        if (mode === "custom") return (p.customText || "").trim();
+        return descInput.value.trim();
+      }
+      return $("includeCoverText").checked ? descInput.value.trim() : "";
+    }
+
     function updatePreviewBannerUI() {
       const banner = $("previewBannerText");
       const backBtn = $("backToCoverPreviewBtn");
@@ -1383,7 +1404,7 @@
         const tplName = tplSelect
           ? tplSelect.options[tplSelect.selectedIndex].text
           : $("posterStyle").options[$("posterStyle").selectedIndex].text;
-        banner.innerHTML = `<strong>Previewing Photo ${previewPhotoIdx + 1}:</strong> ${p.name} &nbsp;•&nbsp; <em>Template: ${tplName}</em>`;
+        banner.innerHTML = `<strong>Previewing Photo ${previewPhotoIdx + 1}:</strong> ${p.name} &nbsp;•&nbsp; <em>${tplName}</em>`;
         backBtn.classList.remove("hidden");
       } else {
         banner.innerHTML = `<strong>Live Preview:</strong> Main Cover Collage`;
@@ -1400,7 +1421,7 @@
     function updateCollageSelectionSummary() {
       const inCount = photos.filter((p) => p.inCollage).length;
       const galleryOnlyCount = Math.max(0, photos.length - inCount);
-      $("collageSelectionStatus").innerHTML = `<strong>Cover Collage:</strong> ${inCount} photo(s) • <strong>Gallery Only (Individual Templates):</strong> ${galleryOnlyCount} photo(s)`;
+      $("collageSelectionStatus").innerHTML = `<strong>Cover Collage:</strong> ${inCount} photo(s) • <strong>Gallery Only (Independent Slides):</strong> ${galleryOnlyCount} photo(s)`;
     }
 
     $("selectAllCollageBtn").addEventListener("click", () => {
@@ -1418,6 +1439,7 @@
     });
 
     function wrapLines(text, maxWidth, maxLines = 24) {
+      const safeMaxW = Math.max(60, maxWidth - 16);
       const paragraphs = (text || "").split(/\n+/);
       const out = [];
       for (const para of paragraphs) {
@@ -1425,7 +1447,7 @@
         let line = "";
         for (const word of words) {
           const test = line ? line + " " + word : word;
-          if (ctx.measureText(test).width > maxWidth && line) {
+          if (ctx.measureText(test).width > safeMaxW && line) {
             out.push(line);
             line = word;
             if (out.length >= maxLines) return out;
@@ -1441,17 +1463,22 @@
       return out;
     }
 
-    function fitParagraphLines(text, maxWidth, baseSize, minSize, fontPrefix = "400", maxLines = 18) {
+    function fitParagraphLines(text, maxWidth, baseSize, minSize, fontPrefix = "400", fontFamily = "Arial, Helvetica, sans-serif", maxLines = 18) {
+      if (!text || !text.trim()) {
+        return { lines: [], fontSize: baseSize, lineHeight: Math.round(baseSize * 1.35) };
+      }
       let size = baseSize;
-      ctx.font = `${fontPrefix} ${size}px Arial, Helvetica, sans-serif`;
+      ctx.font = `${fontPrefix} ${size}px ${fontFamily}`;
       let lines = wrapLines(text, maxWidth, 40);
       while (lines.length > maxLines && size > minSize) {
         size -= 1;
-        ctx.font = `${fontPrefix} ${size}px Arial, Helvetica, sans-serif`;
+        ctx.font = `${fontPrefix} ${size}px ${fontFamily}`;
         lines = wrapLines(text, maxWidth, 40);
       }
+      ctx.font = `${fontPrefix} ${size}px ${fontFamily}`;
+      lines = wrapLines(text, maxWidth, maxLines);
       return {
-        lines: lines.slice(0, maxLines),
+        lines,
         fontSize: size,
         lineHeight: Math.round(size * 1.35)
       };
@@ -1524,6 +1551,8 @@
             label: "",
             inCollage: true,
             galleryStyle: "inherit",
+            textMode: "main",
+            customText: "",
             full: { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight },
             fx: 0.5,
             fy: 0.5,
@@ -1868,7 +1897,7 @@
       canvas.height = H;
     }
 
-    function draw(forExport, customHeadline = null) {
+    function draw(forExport) {
       updatePreviewBannerUI();
       const activePhotos = activeCanvasPhotos();
       if (!activePhotos.length) {
@@ -1879,7 +1908,13 @@
       }
 
       const style = getEffectiveStyleForPreview();
+      const activeLabel = (previewPhotoIdx !== null && photos[previewPhotoIdx]?.label)
+        ? photos[previewPhotoIdx].label.trim()
+        : "";
+      const descText = getEffectiveDescriptionForPreview();
+      const hasDesc = descText.length > 0;
 
+      // Plain Photo Only (No Preset Template) — optionally overlays custom text bar at bottom if user typed text
       if (style === "raw-photo") {
         const showFooter = previewPhotoIdx === null ? $("showFooterStrip").checked : false;
         if (activePhotos.length === 1) {
@@ -1895,6 +1930,35 @@
           ctx.clearRect(0, 0, W, H);
           scene = buildCellsInArea({ x: 0, y: 0, w: W, h: imgH });
           scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
+
+          // If user chose "Custom Write-Up" or "Main Write-Up" on a plain photo, draw clean bottom caption strip
+          if (previewPhotoIdx !== null && (activeLabel || hasDesc)) {
+            const fitted = fitParagraphLines(descText, W - 72, 20, 14, "400", "Arial, Helvetica, sans-serif", 8);
+            const stripH = (activeLabel ? 36 : 0) + (fitted.lines.length * fitted.lineHeight) + 28;
+            const sy = imgH - stripH;
+            const g = ctx.createLinearGradient(0, sy - 30, 0, imgH);
+            g.addColorStop(0, "rgba(9,25,47,0)");
+            g.addColorStop(0.25, "rgba(9,25,47,0.85)");
+            g.addColorStop(1, "rgba(9,25,47,0.96)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, sy - 30, W, stripH + 30);
+
+            let ty = sy + 24;
+            ctx.textAlign = "left";
+            if (activeLabel) {
+              ctx.fillStyle = "#facc15";
+              ctx.font = "900 24px Arial, Helvetica, sans-serif";
+              ctx.fillText(activeLabel, 36, ty, W - 72);
+              ty += 32;
+            }
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+            fitted.lines.forEach((l) => {
+              ctx.fillText(l, 36, ty);
+              ty += fitted.lineHeight;
+            });
+          }
+
           if (showFooter) drawInstitutionalFooter(imgH, footerH, "#0f294a");
         } else {
           applyOrientationDims();
@@ -1928,11 +1992,7 @@
       const pal = palettes[$("posterTheme").value] || palettes.navy;
 
       const baseTitle = titleInput.value.trim() || "Campus Event Update at NSTI Calicut";
-      const activeLabel = (previewPhotoIdx !== null && photos[previewPhotoIdx]?.label)
-        ? photos[previewPhotoIdx].label.trim()
-        : "";
-      const titleText = customHeadline || (activeLabel ? `${baseTitle} — ${activeLabel}` : baseTitle);
-      const descText = descInput.value.trim() || "Highlights from National Skill Training Institute Calicut, Kozhikode, Keralam.";
+      const titleText = activeLabel ? `${baseTitle} — ${activeLabel}` : baseTitle;
       const dm = getDayAndMonth(eventDateInput.value);
 
       if (style === "free-frame") {
@@ -1963,14 +2023,29 @@
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows(frameColor);
 
-        if (activeLabel) {
+        if (activeLabel || (previewPhotoIdx !== null && hasDesc)) {
           ctx.save();
-          ctx.fillStyle = "rgba(15, 41, 74, 0.9)";
-          ctx.fillRect(innerArea.x, innerArea.y + innerArea.h - 48, innerArea.w, 48);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "700 21px Arial, Helvetica, sans-serif";
+          const fitted = hasDesc
+            ? fitParagraphLines(descText, innerArea.w - 64, 19, 14, "400", "Arial, Helvetica, sans-serif", 6)
+            : { lines: [], fontSize: 19, lineHeight: 25 };
+          const barH = (activeLabel ? 36 : 0) + (fitted.lines.length * fitted.lineHeight) + 22;
+          const barY = innerArea.y + innerArea.h - barH;
+          ctx.fillStyle = "rgba(15, 41, 74, 0.92)";
+          ctx.fillRect(innerArea.x, barY, innerArea.w, barH);
+          let ty = barY + 26;
           ctx.textAlign = "center";
-          ctx.fillText(activeLabel, innerArea.x + innerArea.w / 2, innerArea.y + innerArea.h - 17, innerArea.w - 40);
+          if (activeLabel) {
+            ctx.fillStyle = "#facc15";
+            ctx.font = "800 22px Arial, Helvetica, sans-serif";
+            ctx.fillText(activeLabel, innerArea.x + innerArea.w / 2, ty, innerArea.w - 48);
+            ty += 30;
+          }
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+          fitted.lines.forEach((l) => {
+            ctx.fillText(l, innerArea.x + innerArea.w / 2, ty);
+            ty += fitted.lineHeight;
+          });
           ctx.restore();
         }
 
@@ -1993,9 +2068,11 @@
         const titleLineH = titleSize + 7;
         ctx.font = `900 ${titleSize}px Arial, Helvetica, sans-serif`;
         const tLines = wrapLines(titleText, maxTw, 3);
-        const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", isLandscape ? 14 : 18);
+        const fitted = hasDesc
+          ? fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", "Arial, Helvetica, sans-serif", isLandscape ? 14 : 18)
+          : { lines: [], fontSize: 20, lineHeight: 27 };
 
-        const blockH = 42 + (tLines.length * titleLineH) + 8 + (fitted.lines.length * fitted.lineHeight) + 22;
+        const blockH = 42 + (tLines.length * titleLineH) + (hasDesc ? 8 + fitted.lines.length * fitted.lineHeight : 0) + 22;
         const gradBot = innerArea.y + innerArea.h;
         let cy = Math.max(innerArea.y + 24, gradBot - blockH);
 
@@ -2023,15 +2100,17 @@
           cy += titleLineH;
         });
 
-        cy += 4;
-        ctx.fillStyle = "#f1f5f9";
-        ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-        fitted.lines.forEach((line) => {
-          if (cy < gradBot - 10) {
-            ctx.fillText(line, tx, cy);
-            cy += fitted.lineHeight;
-          }
-        });
+        if (hasDesc) {
+          cy += 4;
+          ctx.fillStyle = "#f1f5f9";
+          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+          fitted.lines.forEach((line) => {
+            if (cy < gradBot - 10) {
+              ctx.fillText(line, tx, cy);
+              cy += fitted.lineHeight;
+            }
+          });
+        }
         ctx.restore();
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
@@ -2071,7 +2150,7 @@
           ctx.textAlign = "left";
           ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
           ctx.font = "900 32px Arial, Helvetica, sans-serif";
-          const hLines = wrapLines(titleText, rw, 4);
+          const hLines = wrapLines(titleText, rw, 5);
           let ty = margin + 82;
           hLines.forEach((line) => { ctx.fillText(line, rx, ty); ty += 39; });
 
@@ -2079,22 +2158,26 @@
           ctx.fillRect(rx, ty - 14, 90, 5);
           ty += 20;
 
-          const availTextH = workH - ty - 18;
-          const maxLines = Math.max(6, Math.floor(availTextH / 22));
-          const fitted = fitParagraphLines(descText, rw, 20, 14, "400", maxLines);
-          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
-          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-          fitted.lines.forEach((line) => {
-            if (ty < workH - 14) { ctx.fillText(line, rx, ty); ty += fitted.lineHeight; }
-          });
+          if (hasDesc) {
+            const availTextH = workH - ty - 18;
+            const maxLines = Math.max(6, Math.floor(availTextH / 22));
+            const fitted = fitParagraphLines(descText, rw, 20, 14, "400", "Arial, Helvetica, sans-serif", maxLines);
+            ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
+            ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+            fitted.lines.forEach((line) => {
+              if (ty < workH - 14) { ctx.fillText(line, rx, ty); ty += fitted.lineHeight; }
+            });
+          }
           ctx.restore();
         } else {
           const maxTw = W - margin * 2;
           ctx.save();
           ctx.font = "900 32px Arial, Helvetica, sans-serif";
           const tLines = wrapLines(titleText, maxTw, 3);
-          const fitted = fitParagraphLines(descText, maxTw, 20, 15, "400", 14);
-          const textBlockH = (tLines.length * 39) + 14 + (fitted.lines.length * fitted.lineHeight) + 28;
+          const fitted = hasDesc
+            ? fitParagraphLines(descText, maxTw, 20, 15, "400", "Arial, Helvetica, sans-serif", 14)
+            : { lines: [], fontSize: 20, lineHeight: 27 };
+          const textBlockH = (tLines.length * 39) + (hasDesc ? 14 + fitted.lines.length * fitted.lineHeight : 0) + 28;
           const photoH = Math.max(Math.round(workH * 0.36), workH - margin * 2 - textBlockH);
 
           scene = buildCellsInArea({ x: margin, y: margin, w: maxTw, h: photoH });
@@ -2105,12 +2188,14 @@
           ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
           ctx.font = "900 32px Arial, Helvetica, sans-serif";
           tLines.forEach((line) => { ctx.fillText(line, margin, ty); ty += 39; });
-          ty += 4;
-          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
-          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-          fitted.lines.forEach((line) => {
-            if (ty < workH - 14) { ctx.fillText(line, margin, ty); ty += fitted.lineHeight; }
-          });
+          if (hasDesc) {
+            ty += 4;
+            ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
+            ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+            fitted.lines.forEach((line) => {
+              if (ty < workH - 14) { ctx.fillText(line, margin, ty); ty += fitted.lineHeight; }
+            });
+          }
           ctx.restore();
         }
 
@@ -2151,8 +2236,10 @@
         let curY = m + 72;
         headLines.forEach((line) => { ctx.fillText(line, m, curY); curY += headLineH; });
 
-        const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", isLandscape ? 12 : 16);
-        const descBlockH = fitted.lines.length * fitted.lineHeight + 34;
+        const fitted = hasDesc
+          ? fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", "Arial, Helvetica, sans-serif", isLandscape ? 12 : 16)
+          : { lines: [], fontSize: 20, lineHeight: 27 };
+        const descBlockH = hasDesc ? (fitted.lines.length * fitted.lineHeight + 34) : 12;
 
         const frameY = curY + 6;
         const minPhotoH = Math.round((H - footerH) * 0.36);
@@ -2166,14 +2253,16 @@
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows("#ffffff");
 
-        ctx.save();
-        ctx.fillStyle = pal.light ? "#1e293b" : "rgba(255,255,255,0.96)";
-        ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-        let textY = frameY + frameH + 36;
-        fitted.lines.forEach((line) => {
-          if (textY < H - footerH - 12) { ctx.fillText(line, m, textY); textY += fitted.lineHeight; }
-        });
-        ctx.restore();
+        if (hasDesc) {
+          ctx.save();
+          ctx.fillStyle = pal.light ? "#1e293b" : "rgba(255,255,255,0.96)";
+          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+          let textY = frameY + frameH + 36;
+          fitted.lines.forEach((line) => {
+            if (textY < H - footerH - 12) { ctx.fillText(line, m, textY); textY += fitted.lineHeight; }
+          });
+          ctx.restore();
+        }
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
 
@@ -2211,8 +2300,10 @@
         ctx.restore();
 
         const maxTw = W - m * 2;
-        const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "italic 700", isLandscape ? 10 : 14);
-        const quoteBlockH = fitted.lines.length * fitted.lineHeight + 28;
+        const fitted = hasDesc
+          ? fitParagraphLines(descText, maxTw - 32, isLandscape ? 19 : 21, 14, "italic 700", "Georgia, serif", isLandscape ? 10 : 14)
+          : { lines: [], fontSize: 19, lineHeight: 26 };
+        const quoteBlockH = hasDesc ? (fitted.lines.length * fitted.lineHeight + 28) : 12;
 
         const pY = ruleY + 22;
         const minPhotoH = Math.round((H - footerH) * 0.36);
@@ -2221,15 +2312,17 @@
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows("#ffffff");
 
-        ctx.save();
-        ctx.fillStyle = pal.light ? "#1e293b" : "#f8fafc";
-        ctx.font = `italic 700 ${fitted.fontSize}px Georgia, serif`;
-        ctx.textAlign = "center";
-        let qy = pY + pH + 34;
-        fitted.lines.forEach((line) => {
-          if (qy < H - footerH - 10) { ctx.fillText(line, W / 2, qy); qy += fitted.lineHeight; }
-        });
-        ctx.restore();
+        if (hasDesc) {
+          ctx.save();
+          ctx.fillStyle = pal.light ? "#1e293b" : "#f8fafc";
+          ctx.font = `italic 700 ${fitted.fontSize}px Georgia, serif`;
+          ctx.textAlign = "center";
+          let qy = pY + pH + 34;
+          fitted.lines.forEach((line) => {
+            if (qy < H - footerH - 10) { ctx.fillText(line, W / 2, qy, maxTw - 16); qy += fitted.lineHeight; }
+          });
+          ctx.restore();
+        }
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
 
@@ -2247,7 +2340,9 @@
         }
 
         const evDate = formatDisplayDate(eventDateInput.value);
-        const bannerFullText = `${titleText} — ${descText} | ${INSTITUTE_BANNER} (${evDate}) • ${OFFICIAL_SITE}`;
+        const bannerFullText = hasDesc
+          ? `${titleText} — ${descText} | ${INSTITUTE_BANNER} (${evDate}) • ${OFFICIAL_SITE}`
+          : `${titleText} | ${INSTITUTE_BANNER} (${evDate}) • ${OFFICIAL_SITE}`;
         ctx.save();
         ctx.font = "bold 21px Arial, Helvetica, sans-serif";
         const bannerLines = showFooter ? wrapLines(bannerFullText, W - 72, 4) : [];
@@ -2270,7 +2365,7 @@
           const totalTextH = bannerLines.length * 28;
           let by = H - bandH + (bandH - totalTextH) / 2 + 14;
           bannerLines.forEach((line) => {
-            ctx.fillText(line, W / 2, by);
+            ctx.fillText(line, W / 2, by, W - 48);
             by += 28;
           });
           ctx.restore();
@@ -2335,13 +2430,14 @@
         const d = document.createElement("div");
         d.className = "thumb-card " + (p.inCollage ? "in-collage" : "gallery-only") + (isPreviewing ? " being-previewed" : "");
         const gs = p.galleryStyle || "inherit";
+        const tm = p.textMode || "main";
         d.innerHTML =
           '<img alt="Photo ' + (i + 1) + '">' +
           '<label class="collage-check-row"><input type="checkbox" class="in-collage-chk"' + (p.inCollage ? " checked" : "") + ' /> ' +
-          (p.inCollage ? "Included in Collage / Cover" : "Gallery Only (Individual Slide)") + '</label>' +
+          (p.inCollage ? "Included in Collage / Cover" : "Gallery Only (Independent Slide)") + '</label>' +
           (!p.inCollage ? (
             '<div class="gallery-tpl-wrap">' +
-            '<label>Individual Slide Template</label>' +
+            '<label>1. Slide Template</label>' +
             '<select class="gallery-tpl-select" data-idx="' + i + '">' +
               '<option value="inherit"' + (gs === "inherit" ? " selected" : "") + '>Same as Cover Template</option>' +
               '<option value="raw-photo"' + (gs === "raw-photo" ? " selected" : "") + '>Plain Photo Only (No Template)</option>' +
@@ -2351,10 +2447,18 @@
               '<option value="news-poster"' + (gs === "news-poster" ? " selected" : "") + '>Event News Poster</option>' +
               '<option value="day-poster"' + (gs === "day-poster" ? " selected" : "") + '>Commemorative Day Poster</option>' +
               '<option value="collage"' + (gs === "collage" ? " selected" : "") + '>Classic Banner</option>' +
-            '</select></div>'
+            '</select>' +
+            '<label>2. Write-Up Text on This Slide</label>' +
+            '<select class="gallery-text-mode-select">' +
+              '<option value="none"' + (tm === "none" ? " selected" : "") + '>No Write-Up Text (Clean Photo)</option>' +
+              '<option value="main"' + (tm === "main" ? " selected" : "") + '>Include Main Event Write-Up</option>' +
+              '<option value="custom"' + (tm === "custom" ? " selected" : "") + '>Custom Write-Up for This Photo</option>' +
+            '</select>' +
+            (tm === "custom" ? '<textarea class="gallery-custom-text" placeholder="Type custom write-up text for this slide...">' + (p.customText || "").replace(/</g, "&lt;") + '</textarea>' : '') +
+            '</div>'
           ) : '') +
           '<div class="name"></div>' +
-          '<input type="text" class="photo-label-input" placeholder="Label (e.g. Principal\'s Speech)" />' +
+          '<input type="text" class="photo-label-input" placeholder="Slide Title / Label (e.g. Principal\'s Speech)" />' +
           '<div class="row" style="margin-bottom:6px;">' +
           '<button type="button" class="btn-mini ' + (isPreviewing ? 'preview-active' : 'primary') + '" data-a="preview" title="Preview this slide on canvas">' + (isPreviewing ? 'Viewing' : 'Preview') + '</button>' +
           '<button type="button" class="btn-mini" data-a="left" title="Move earlier"' + (i === 0 ? " disabled" : "") + '>◀</button>' +
@@ -2376,7 +2480,7 @@
           }
           p.inCollage = chk.checked;
           if (!p.inCollage) {
-            previewPhotoIdx = i; // Automatically preview this photo so user can pick its template
+            previewPhotoIdx = i;
           } else if (previewPhotoIdx === i) {
             previewPhotoIdx = null;
           }
@@ -2391,6 +2495,24 @@
             previewPhotoIdx = i;
             draw();
             renderThumbs();
+          });
+        }
+
+        const txtModeSelect = d.querySelector(".gallery-text-mode-select");
+        if (txtModeSelect) {
+          txtModeSelect.addEventListener("change", (e) => {
+            p.textMode = e.target.value;
+            previewPhotoIdx = i;
+            draw();
+            renderThumbs();
+          });
+        }
+
+        const customTxtArea = d.querySelector(".gallery-custom-text");
+        if (customTxtArea) {
+          customTxtArea.addEventListener("input", (e) => {
+            p.customText = e.target.value;
+            if (previewPhotoIdx === i) draw();
           });
         }
 
@@ -2552,7 +2674,7 @@
       if (photos.length) draw();
     });
 
-    ["orientation", "posterTheme", "layout", "shape", "strength", "fit", "frameWidth", "gap", "gapColor", "labelColor", "bandColor", "showFooterStrip", "titleInput", "eventDateInput", "descInput"].forEach((id) => {
+    ["orientation", "posterTheme", "layout", "shape", "strength", "fit", "frameWidth", "gap", "gapColor", "labelColor", "bandColor", "showFooterStrip", "includeCoverText", "titleInput", "eventDateInput", "descInput"].forEach((id) => {
       $(id).addEventListener("input", () => { if (photos.length) draw(); });
     });
     $("trim").addEventListener("change", () => { photos.forEach(applyBox); draw(); renderThumbs(); });
@@ -2615,11 +2737,9 @@
       const rawQ = qualityOverride || (photos.length > 4 ? 0.62 : photos.length > 2 ? 0.68 : 0.76);
 
       const results = photos.map((p, idx) => {
-        // Collage-included photos are stored clean so viewers can inspect the uncropped original photo
         if (p.inCollage) {
           return compressIndividualPhoto(p, maxDim, rawQ);
         }
-        // Gallery-only photos render with their individual chosen template
         previewPhotoIdx = idx;
         draw(true);
         let q = qualityOverride || 0.78;
