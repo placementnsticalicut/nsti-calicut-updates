@@ -68,8 +68,8 @@
       font-size: 0.78rem;
     }
     .btn-mini {
-      padding: 5px 9px;
-      font-size: 0.78rem;
+      padding: 5px 8px;
+      font-size: 0.76rem;
       border-radius: 6px;
       background: #e9eef7;
       color: #172033;
@@ -80,6 +80,7 @@
     .btn-mini:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-mini.danger { background: #fde8e8; color: #a11; }
     .btn-mini.primary { background: #dbeafe; color: #1d4ed8; }
+    .btn-mini.preview-active { background: #155eef; color: #ffffff; }
     .btn-danger { background: #dc2626; padding: 0.36rem 0.65rem; font-size: 0.78rem; }
     .btn-wa { background: #16a34a; padding: 0.36rem 0.65rem; font-size: 0.78rem; }
     .btn-social { background: #155eef; padding: 0.36rem 0.68rem; font-size: 0.78rem; }
@@ -239,7 +240,19 @@
     }
     .mode-pills label:has(input:checked) { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
     .mode-pills input { margin: 0; }
-    .preview-wrap { overflow-x: auto; background: #e2e8f0; padding: 12px; border-radius: 10px; }
+    .preview-mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #0f294a;
+      color: #ffffff;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px 10px 0 0;
+      font-size: 0.84rem;
+    }
+    .preview-wrap { overflow-x: auto; background: #e2e8f0; padding: 12px; border-radius: 0 0 10px 10px; }
     #collageCanvas {
       display: block;
       width: 100%;
@@ -268,7 +281,7 @@
     }
     .photo-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -278,15 +291,20 @@
       border-radius: 9px;
       padding: 8px;
       font-size: 0.82rem;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .thumb-card.in-collage {
       border-color: var(--accent);
       background: #f8fbff;
     }
     .thumb-card.gallery-only {
-      opacity: 0.88;
+      border-color: #94a3b8;
       border-style: dashed;
+    }
+    .thumb-card.being-previewed {
+      border-color: #d97706 !important;
+      border-style: solid !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
     }
     .thumb-card img {
       width: 100%;
@@ -313,6 +331,24 @@
     .thumb-card.gallery-only .collage-check-row {
       background: #f1f5f9;
       color: #475569;
+    }
+    .gallery-tpl-wrap {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 6px;
+      margin-bottom: 6px;
+    }
+    .gallery-tpl-wrap label {
+      font-size: 0.72rem;
+      color: #92400e;
+      margin-bottom: 3px;
+    }
+    .gallery-tpl-select {
+      padding: 0.32rem 0.45rem !important;
+      font-size: 0.78rem !important;
+      border-color: #f59e0b !important;
+      background: #ffffff !important;
     }
     .thumb-card .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; font-weight: 700; }
     .thumb-card .photo-label-input {
@@ -537,7 +573,6 @@
       cursor: pointer;
     }
 
-    /* Floating Exit Photo View Pill (Shown Only in True Full-Screen Photo View) */
     .exit-photo-pill {
       position: absolute;
       top: 12px;
@@ -592,7 +627,6 @@
     .nav-prev { left: 10px; }
     .nav-next { right: 10px; }
 
-    /* Active Photo Label Caption Overlay */
     .photo-caption-overlay {
       position: absolute;
       bottom: 14px;
@@ -611,7 +645,6 @@
       z-index: 9;
     }
 
-    /* True Full-Screen Photo-Only Mode (Hides Top Title Bar & Bottom Drawer) */
     #lightboxModal.photo-only .modal-top-bar,
     #lightboxModal.photo-only .modal-bottom-drawer {
       display: none !important;
@@ -623,7 +656,6 @@
       flex: 1;
     }
 
-    /* Bottom Drawer for Thumbnails, Event Description & Share Actions */
     .modal-bottom-drawer {
       background: #ffffff;
       color: #172033;
@@ -718,7 +750,6 @@
           </div>
         </div>
 
-        <!-- Separate AI Prompt Area -->
         <div class="ai-box">
           <div class="row" style="justify-content:space-between; margin-bottom:0.35rem;">
             <label for="aiPromptInput" style="margin:0; color:var(--primary);">AI Text Generator Prompt (Write key points for AI description)</label>
@@ -733,14 +764,13 @@
           <textarea id="descInput" placeholder="Generated AI text will appear here, or type directly..." required></textarea>
         </div>
 
-        <!-- Existing Media Notice when Editing -->
         <div id="existingMediaBar" class="existing-media-bar hidden">
           <div class="existing-media-header">
             <div class="row">
               <img id="existingMediaThumb" alt="Current Photo" />
               <div>
                 <strong id="existingMediaText">Current published photo(s) kept automatically.</strong>
-                <div style="font-size:0.76rem;">Click "Regenerate Poster with New Logos" to choose which photos go into the collage or change template, or edit labels below.</div>
+                <div style="font-size:0.76rem;">Click "Regenerate Poster / Edit Collage Selection" to choose templates per photo, or edit labels below.</div>
               </div>
             </div>
             <div class="row">
@@ -752,14 +782,14 @@
         </div>
 
         <div class="form-group" id="dropZone">
-          <label for="files">Upload Photos (1–10 photos — tick which photos go into the Collage/Cover; the rest remain viewable as individual photos)</label>
+          <label for="files">Upload Photos (1–10 photos — tick which photos go into the Cover Collage; unticked photos can each use their own template)</label>
           <input id="files" type="file" accept="image/*" multiple />
-          <div class="note">Select multiple photos at once or drag files onto this panel. You can select specific photos for the cover collage (with or without a preset template) while keeping all uploaded photos viewable in the gallery.</div>
+          <div class="note">Select multiple photos at once or drag files onto this panel. Unticked "Gallery Only" photos let you choose an individual preset template and preview each one before publishing.</div>
 
           <div id="collageStudio" class="collage-studio hidden">
             <div class="studio-grid">
               <div>
-                <label for="posterStyle">1. Preset Template / Cover Mode</label>
+                <label for="posterStyle">1. Cover Collage Template</label>
                 <select id="posterStyle">
                   <option value="free-frame">Free Collage with Frame (Clean Gallery)</option>
                   <option value="raw-photo">No Preset Template (Plain Photo Only)</option>
@@ -858,6 +888,10 @@
               <label><input type="radio" name="dragMode" value="swap" /> ⇄ Drag = Swap photo to another slot</label>
             </div>
 
+            <div class="preview-mode-bar">
+              <span id="previewBannerText"><strong>Live Preview:</strong> Main Cover Collage</span>
+              <button type="button" id="backToCoverPreviewBtn" class="btn-mini primary hidden">Back to Cover Collage Preview</button>
+            </div>
             <div class="preview-wrap">
               <canvas id="collageCanvas" width="1600" height="1000"></canvas>
             </div>
@@ -866,11 +900,11 @@
               <span id="collageSelectionStatus"><strong>Cover Collage:</strong> 0 selected • <strong>Gallery Only:</strong> 0</span>
               <div class="row">
                 <button type="button" class="btn-mini primary" id="selectAllCollageBtn">Select All for Collage</button>
-                <button type="button" class="btn-mini" id="selectFirstOnlyBtn">1st Photo Only (Rest Viewable)</button>
+                <button type="button" class="btn-mini" id="selectFirstOnlyBtn">1st Photo Only (Rest Individual)</button>
               </div>
             </div>
 
-            <p class="note"><b>Interactive Preview:</b> Tick <b>Include in Collage / Cover</b> on the photos you want in the cover. Unchecked photos are still saved so viewers can swipe through them in full screen.</p>
+            <p class="note"><b>Per-Photo Templates &amp; Preview:</b> Untick <b>Include in Collage / Cover</b> on any photo to assign it a separate Preset Template and click <b>Preview</b> to inspect its slide.</p>
             <div id="photoList" class="photo-list"></div>
           </div>
         </div>
@@ -975,7 +1009,6 @@
     const canvas = $("collageCanvas");
     const ctx = canvas.getContext("2d");
 
-    // Preload High-Resolution Official Logos from Repository Root
     const FOOTER_LOGOS = { dgt: null, skill: null, iti: null };
     [
       ["dgt", "./nsti_logo_4000px_sharp (1).png"],
@@ -1040,7 +1073,6 @@
     let viewingPhotoIndex = 0;
     let checkedIndices = new Set([0]);
 
-    // Edit Mode State
     let editingDocId = null;
     let preservedImageUrl = "";
     let preservedPhotos = [];
@@ -1100,6 +1132,7 @@
 
       photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
       photos = [];
+      previewPhotoIdx = null;
       $("files").value = "";
       $("collageStudio").classList.add("hidden");
 
@@ -1142,6 +1175,7 @@
       try {
         photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
         photos = [];
+        previewPhotoIdx = null;
         for (let i = 0; i < preservedPhotos.length && i < MAX; i++) {
           const src = preservedPhotos[i];
           const img = await loadImg(src);
@@ -1151,6 +1185,7 @@
             name: `Saved Photo ${i + 1}`,
             label: preservedPhotoLabels[i] || "",
             inCollage: true,
+            galleryStyle: "inherit",
             full: { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight },
             fx: 0.5,
             fy: 0.5,
@@ -1166,7 +1201,7 @@
         $("collageStudio").classList.remove("hidden");
         draw();
         renderThumbs();
-        showToast("Photos loaded! Tick/untick which photos go into the collage, choose a template (or Plain Photo), and click Save Changes.", 6500);
+        showToast("Photos loaded! Untick any photo to assign it a custom template & preview it.", 6500);
       } catch (err) {
         alert("Could not load saved photos into studio: " + err.message);
       } finally {
@@ -1196,6 +1231,7 @@
         formStatus.textContent = "";
         photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
         photos = [];
+        previewPhotoIdx = null;
         $("collageStudio").classList.add("hidden");
       }
     }
@@ -1317,28 +1353,66 @@
     let W = 1600, H = 1000;
     let photos = [], scene = null, heroFrac = 0.58, widthMode = "smart";
     let drag = null, hover = null;
+    let previewPhotoIdx = null; // null = Main Cover Collage; number = individual photo preview
 
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const dragMode = () => document.querySelector("input[name=dragMode]:checked").value;
-    const collagePhotos = () => {
+
+    const activeCanvasPhotos = () => {
+      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
+        return [photos[previewPhotoIdx]];
+      }
       const selected = photos.filter((p) => p.inCollage);
       return selected.length ? selected : (photos.length ? [photos[0]] : []);
     };
 
+    function getEffectiveStyleForPreview() {
+      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
+        const gs = photos[previewPhotoIdx].galleryStyle || "inherit";
+        return gs === "inherit" ? $("posterStyle").value : gs;
+      }
+      return $("posterStyle").value;
+    }
+
+    function updatePreviewBannerUI() {
+      const banner = $("previewBannerText");
+      const backBtn = $("backToCoverPreviewBtn");
+      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
+        const p = photos[previewPhotoIdx];
+        const tplSelect = document.querySelector(`.gallery-tpl-select[data-idx="${previewPhotoIdx}"]`);
+        const tplName = tplSelect
+          ? tplSelect.options[tplSelect.selectedIndex].text
+          : $("posterStyle").options[$("posterStyle").selectedIndex].text;
+        banner.innerHTML = `<strong>Previewing Photo ${previewPhotoIdx + 1}:</strong> ${p.name} &nbsp;•&nbsp; <em>Template: ${tplName}</em>`;
+        backBtn.classList.remove("hidden");
+      } else {
+        banner.innerHTML = `<strong>Live Preview:</strong> Main Cover Collage`;
+        backBtn.classList.add("hidden");
+      }
+    }
+
+    $("backToCoverPreviewBtn").addEventListener("click", () => {
+      previewPhotoIdx = null;
+      draw();
+      renderThumbs();
+    });
+
     function updateCollageSelectionSummary() {
       const inCount = photos.filter((p) => p.inCollage).length;
       const galleryOnlyCount = Math.max(0, photos.length - inCount);
-      $("collageSelectionStatus").innerHTML = `<strong>Cover Collage:</strong> ${inCount} photo(s) • <strong>Gallery Only (Viewable):</strong> ${galleryOnlyCount} photo(s)`;
+      $("collageSelectionStatus").innerHTML = `<strong>Cover Collage:</strong> ${inCount} photo(s) • <strong>Gallery Only (Individual Templates):</strong> ${galleryOnlyCount} photo(s)`;
     }
 
     $("selectAllCollageBtn").addEventListener("click", () => {
       photos.forEach((p) => (p.inCollage = true));
+      previewPhotoIdx = null;
       draw();
       renderThumbs();
     });
 
     $("selectFirstOnlyBtn").addEventListener("click", () => {
       photos.forEach((p, idx) => (p.inCollage = idx === 0));
+      previewPhotoIdx = null;
       draw();
       renderThumbs();
     });
@@ -1449,6 +1523,7 @@
             name: f.name,
             label: "",
             inCollage: true,
+            galleryStyle: "inherit",
             full: { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight },
             fx: 0.5,
             fy: 0.5,
@@ -1509,14 +1584,14 @@
     }
 
     function arePhotosMostlyLandscape() {
-      const activePhotos = collagePhotos();
+      const activePhotos = activeCanvasPhotos();
       if (!activePhotos.length) return true;
       const avgRatio = activePhotos.reduce((s, p) => s + photoAspect(p), 0) / activePhotos.length;
       return avgRatio >= 1.12;
     }
 
     function buildCellsInArea(A) {
-      const activePhotos = collagePhotos();
+      const activePhotos = activeCanvasPhotos();
       const n = activePhotos.length;
       const S = { cells: [], strokes: [], lines: [], dividers: [], k: 0, A };
       const all = activePhotos.map((_, i) => i);
@@ -1594,8 +1669,9 @@
     }
 
     function cellPath(c) {
-      const p = new Path2D(), g = $("posterStyle").value === "raw-photo" ? 0 : clamp(Number($("gap").value) || 0, 0, 40);
-      if (isCard() && $("posterStyle").value !== "raw-photo") {
+      const style = getEffectiveStyleForPreview();
+      const p = new Path2D(), g = style === "raw-photo" ? 0 : clamp(Number($("gap").value) || 0, 0, 40);
+      if (isCard() && style !== "raw-photo") {
         const ins = Math.max(g / 2, 2), x = c.L(0) + ins, y = c.y0 + ins, w = c.R(0) - c.L(0) - 2 * ins, h = c.y1 - c.y0 - 2 * ins;
         if (shapeV() === "oval") {
           p.ellipse(x + w / 2, y + h / 2, Math.max(1, w / 2), Math.max(1, h / 2), 0, 0, Math.PI * 2);
@@ -1666,7 +1742,6 @@
       }
     }
 
-    /* ================= Fallback Vector Logos ================= */
     function drawDgtLogo(cx, cy, s) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -1793,8 +1868,9 @@
       canvas.height = H;
     }
 
-    function draw(forExport) {
-      const activePhotos = collagePhotos();
+    function draw(forExport, customHeadline = null) {
+      updatePreviewBannerUI();
+      const activePhotos = activeCanvasPhotos();
       if (!activePhotos.length) {
         applyOrientationDims();
         ctx.clearRect(0, 0, W, H);
@@ -1802,11 +1878,10 @@
         return;
       }
 
-      const style = $("posterStyle").value;
+      const style = getEffectiveStyleForPreview();
 
-      // No Preset Template (Plain Photo Only)
       if (style === "raw-photo") {
-        const showFooter = $("showFooterStrip").checked;
+        const showFooter = previewPhotoIdx === null ? $("showFooterStrip").checked : false;
         if (activePhotos.length === 1) {
           const b = activePhotos[0].box;
           const maxW = 1600;
@@ -1852,7 +1927,11 @@
       };
       const pal = palettes[$("posterTheme").value] || palettes.navy;
 
-      const titleText = titleInput.value.trim() || "Campus Event Update at NSTI Calicut";
+      const baseTitle = titleInput.value.trim() || "Campus Event Update at NSTI Calicut";
+      const activeLabel = (previewPhotoIdx !== null && photos[previewPhotoIdx]?.label)
+        ? photos[previewPhotoIdx].label.trim()
+        : "";
+      const titleText = customHeadline || (activeLabel ? `${baseTitle} — ${activeLabel}` : baseTitle);
       const descText = descInput.value.trim() || "Highlights from National Skill Training Institute Calicut, Kozhikode, Keralam.";
       const dm = getDayAndMonth(eventDateInput.value);
 
@@ -1870,7 +1949,6 @@
         }
 
         const innerArea = { x: pad, y: pad, w: W - 2 * pad, h: H - footerH - 2 * pad };
-
         if (pad > 0) {
           ctx.save();
           ctx.shadowColor = "rgba(15, 23, 42, 0.22)";
@@ -1884,6 +1962,17 @@
         scene = buildCellsInArea(innerArea);
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows(frameColor);
+
+        if (activeLabel) {
+          ctx.save();
+          ctx.fillStyle = "rgba(15, 41, 74, 0.9)";
+          ctx.fillRect(innerArea.x, innerArea.y + innerArea.h - 48, innerArea.w, 48);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 21px Arial, Helvetica, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(activeLabel, innerArea.x + innerArea.w / 2, innerArea.y + innerArea.h - 17, innerArea.w - 40);
+          ctx.restore();
+        }
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
 
@@ -2062,7 +2151,6 @@
         let curY = m + 72;
         headLines.forEach((line) => { ctx.fillText(line, m, curY); curY += headLineH; });
 
-        // Measure full write-up first so photo frame dynamically yields space for all lines
         const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", isLandscape ? 12 : 16);
         const descBlockH = fitted.lines.length * fitted.lineHeight + 34;
 
@@ -2243,15 +2331,32 @@
       box.innerHTML = "";
       updateCollageSelectionSummary();
       photos.forEach((p, i) => {
+        const isPreviewing = previewPhotoIdx === i;
         const d = document.createElement("div");
-        d.className = "thumb-card " + (p.inCollage ? "in-collage" : "gallery-only");
+        d.className = "thumb-card " + (p.inCollage ? "in-collage" : "gallery-only") + (isPreviewing ? " being-previewed" : "");
+        const gs = p.galleryStyle || "inherit";
         d.innerHTML =
           '<img alt="Photo ' + (i + 1) + '">' +
           '<label class="collage-check-row"><input type="checkbox" class="in-collage-chk"' + (p.inCollage ? " checked" : "") + ' /> ' +
-          (p.inCollage ? "Included in Collage / Cover" : "Gallery Only (Not in Collage)") + '</label>' +
+          (p.inCollage ? "Included in Collage / Cover" : "Gallery Only (Individual Slide)") + '</label>' +
+          (!p.inCollage ? (
+            '<div class="gallery-tpl-wrap">' +
+            '<label>Individual Slide Template</label>' +
+            '<select class="gallery-tpl-select" data-idx="' + i + '">' +
+              '<option value="inherit"' + (gs === "inherit" ? " selected" : "") + '>Same as Cover Template</option>' +
+              '<option value="raw-photo"' + (gs === "raw-photo" ? " selected" : "") + '>Plain Photo Only (No Template)</option>' +
+              '<option value="free-frame"' + (gs === "free-frame" ? " selected" : "") + '>Free Collage with Frame</option>' +
+              '<option value="gradient-overlay"' + (gs === "gradient-overlay" ? " selected" : "") + '>Modern Gradient Overlay</option>' +
+              '<option value="split-editorial"' + (gs === "split-editorial" ? " selected" : "") + '>Editorial Split Card</option>' +
+              '<option value="news-poster"' + (gs === "news-poster" ? " selected" : "") + '>Event News Poster</option>' +
+              '<option value="day-poster"' + (gs === "day-poster" ? " selected" : "") + '>Commemorative Day Poster</option>' +
+              '<option value="collage"' + (gs === "collage" ? " selected" : "") + '>Classic Banner</option>' +
+            '</select></div>'
+          ) : '') +
           '<div class="name"></div>' +
           '<input type="text" class="photo-label-input" placeholder="Label (e.g. Principal\'s Speech)" />' +
           '<div class="row" style="margin-bottom:6px;">' +
+          '<button type="button" class="btn-mini ' + (isPreviewing ? 'preview-active' : 'primary') + '" data-a="preview" title="Preview this slide on canvas">' + (isPreviewing ? 'Viewing' : 'Preview') + '</button>' +
           '<button type="button" class="btn-mini" data-a="left" title="Move earlier"' + (i === 0 ? " disabled" : "") + '>◀</button>' +
           '<button type="button" class="btn-mini" data-a="right" title="Move later"' + (i === photos.length - 1 ? " disabled" : "") + '>▶</button>' +
           '<button type="button" class="btn-mini" data-a="centre" title="Reset position and zoom">Centre</button>' +
@@ -2270,24 +2375,51 @@
             return;
           }
           p.inCollage = chk.checked;
+          if (!p.inCollage) {
+            previewPhotoIdx = i; // Automatically preview this photo so user can pick its template
+          } else if (previewPhotoIdx === i) {
+            previewPhotoIdx = null;
+          }
           draw();
           renderThumbs();
         });
+
+        const tplSelect = d.querySelector(".gallery-tpl-select");
+        if (tplSelect) {
+          tplSelect.addEventListener("change", (e) => {
+            p.galleryStyle = e.target.value;
+            previewPhotoIdx = i;
+            draw();
+            renderThumbs();
+          });
+        }
 
         const labelInp = d.querySelector(".photo-label-input");
         labelInp.value = p.label || "";
         labelInp.addEventListener("input", (e) => {
           p.label = e.target.value;
+          if (previewPhotoIdx === i) draw();
         });
 
         d.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
           const a = btn.dataset.a;
-          if (a === "left" && i > 0) swap(i, i - 1);
-          else if (a === "right" && i < photos.length - 1) swap(i, i + 1);
-          else if (a === "centre") { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; }
-          else if (a === "remove") {
+          if (a === "preview") {
+            previewPhotoIdx = (previewPhotoIdx === i) ? null : i;
+          } else if (a === "left" && i > 0) {
+            swap(i, i - 1);
+            if (previewPhotoIdx === i) previewPhotoIdx = i - 1;
+            else if (previewPhotoIdx === i - 1) previewPhotoIdx = i;
+          } else if (a === "right" && i < photos.length - 1) {
+            swap(i, i + 1);
+            if (previewPhotoIdx === i) previewPhotoIdx = i + 1;
+            else if (previewPhotoIdx === i + 1) previewPhotoIdx = i;
+          } else if (a === "centre") {
+            p.fx = 0.5; p.fy = 0.5; p.zoom = 1;
+          } else if (a === "remove") {
             if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url);
             photos.splice(i, 1);
+            if (previewPhotoIdx === i) previewPhotoIdx = null;
+            else if (previewPhotoIdx !== null && previewPhotoIdx > i) previewPhotoIdx--;
             if (photos.length && !photos.some((x) => x.inCollage)) photos[0].inCollage = true;
             $("collageStudio").classList.toggle("hidden", photos.length === 0);
           }
@@ -2327,17 +2459,19 @@
       if (di >= 0) { drag = { type: "div", div: di, d: scene.dividers[di] }; canvas.setPointerCapture(e.pointerId); return; }
       const c = hitCell(q);
       if (!c) return;
-      drag = dragMode() === "swap" ? { type: "swap", i: c.i, target: c.i, q } : { type: "pan", i: c.i, x: q.x, y: q.y };
+      drag = (dragMode() === "swap" && previewPhotoIdx === null)
+        ? { type: "swap", i: c.i, target: c.i, q }
+        : { type: "pan", i: c.i, x: q.x, y: q.y };
       canvas.setPointerCapture(e.pointerId);
       draw();
     });
 
     canvas.addEventListener("pointermove", (e) => {
       const q = pt(e);
-      const activePhotos = collagePhotos();
+      const activePhotos = activeCanvasPhotos();
       if (!drag) {
         const di = hitDivider(q), c = di < 0 ? hitCell(q) : null, nh = { div: di };
-        canvas.style.cursor = di >= 0 ? "col-resize" : c ? (dragMode() === "swap" ? "move" : "grab") : "default";
+        canvas.style.cursor = di >= 0 ? "col-resize" : c ? ((dragMode() === "swap" && previewPhotoIdx === null) ? "move" : "grab") : "default";
         if ((hover && hover.div) !== di) { hover = nh; draw(); }
         return;
       }
@@ -2377,7 +2511,7 @@
     function endDrag() {
       if (!drag) return;
       if (drag.type === "swap" && drag.target != null && drag.target !== drag.i) {
-        const activePhotos = collagePhotos();
+        const activePhotos = activeCanvasPhotos();
         const realA = photos.indexOf(activePhotos[drag.i]);
         const realB = photos.indexOf(activePhotos[drag.target]);
         if (realA >= 0 && realB >= 0) swap(realA, realB);
@@ -2396,7 +2530,7 @@
       const c = hitCell(pt(e));
       if (!c) return;
       e.preventDefault();
-      const activePhotos = collagePhotos();
+      const activePhotos = activeCanvasPhotos();
       const p = activePhotos[c.i];
       if (!p) return;
       p.zoom = clamp(p.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06), 1, 3);
@@ -2428,6 +2562,7 @@
     $("resetStudioBtn").addEventListener("click", () => {
       widthMode = "smart";
       heroFrac = 0.58;
+      previewPhotoIdx = null;
       photos.forEach((p) => { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; applyBox(p); });
       draw();
       renderThumbs();
@@ -2436,12 +2571,13 @@
     $("clearPhotosBtn").addEventListener("click", () => {
       photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
       photos = [];
+      previewPhotoIdx = null;
       $("collageStudio").classList.add("hidden");
       draw();
       renderThumbs();
     });
 
-    /* ================= Export & Firestore Compression ================= */
+    /* ================= Export & Per-Photo Template Compression ================= */
     function compressIndividualPhoto(p, maxDim = 960, quality = 0.74) {
       const b = p.box;
       const c = document.createElement("canvas");
@@ -2458,6 +2594,8 @@
 
     function exportCleanCollageDataUrl() {
       if (!photos.length) return "";
+      const savedPreview = previewPhotoIdx;
+      previewPhotoIdx = null;
       draw(true);
       let quality = 0.84;
       let dataUrl = canvas.toDataURL("image/jpeg", quality);
@@ -2465,8 +2603,37 @@
         quality -= 0.1;
         dataUrl = canvas.toDataURL("image/jpeg", quality);
       }
+      previewPhotoIdx = savedPreview;
       draw(false);
       return dataUrl;
+    }
+
+    function exportGalleryPhotosWithTemplates(qualityOverride = null) {
+      if (!photos.length) return [];
+      const savedPreview = previewPhotoIdx;
+      const maxDim = photos.length > 4 ? 760 : photos.length > 2 ? 860 : 980;
+      const rawQ = qualityOverride || (photos.length > 4 ? 0.62 : photos.length > 2 ? 0.68 : 0.76);
+
+      const results = photos.map((p, idx) => {
+        // Collage-included photos are stored clean so viewers can inspect the uncropped original photo
+        if (p.inCollage) {
+          return compressIndividualPhoto(p, maxDim, rawQ);
+        }
+        // Gallery-only photos render with their individual chosen template
+        previewPhotoIdx = idx;
+        draw(true);
+        let q = qualityOverride || 0.78;
+        let url = canvas.toDataURL("image/jpeg", q);
+        while (url.length > 200000 && q > 0.42) {
+          q -= 0.1;
+          url = canvas.toDataURL("image/jpeg", q);
+        }
+        return url;
+      });
+
+      previewPhotoIdx = savedPreview;
+      draw(false);
+      return results;
     }
 
     /* ================= Shareable Links & Social / WhatsApp Helpers ================= */
@@ -2660,14 +2827,12 @@
       let labelsToSave = [];
 
       if (photos.length > 0) {
-        let maxDim = photos.length > 4 ? 760 : photos.length > 2 ? 860 : 980;
-        let indivQuality = photos.length > 4 ? 0.62 : photos.length > 2 ? 0.68 : 0.76;
-        let individualPhotoUrls = photos.map((p) => compressIndividualPhoto(p, maxDim, indivQuality));
         const cleanCollageUrl = exportCleanCollageDataUrl();
+        let individualPhotoUrls = exportGalleryPhotosWithTemplates();
 
         let totalSize = cleanCollageUrl.length + individualPhotoUrls.reduce((s, u) => s + u.length, 0);
         if (totalSize > 880000) {
-          individualPhotoUrls = photos.map((p) => compressIndividualPhoto(p, 620, 0.52));
+          individualPhotoUrls = exportGalleryPhotosWithTemplates(0.48);
         }
         finalImage = cleanCollageUrl;
         photosToSave = individualPhotoUrls;
@@ -2716,6 +2881,7 @@
           aiStatus.textContent = "";
           photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
           photos = [];
+          previewPhotoIdx = null;
           $("collageStudio").classList.add("hidden");
           formStatus.textContent = "Published successfully!";
         }
