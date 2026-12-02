@@ -1343,7 +1343,7 @@
       renderThumbs();
     });
 
-    function wrapLines(text, maxWidth, maxLines = 10) {
+    function wrapLines(text, maxWidth, maxLines = 24) {
       const paragraphs = (text || "").split(/\n+/);
       const out = [];
       for (const para of paragraphs) {
@@ -1365,6 +1365,22 @@
         }
       }
       return out;
+    }
+
+    function fitParagraphLines(text, maxWidth, baseSize, minSize, fontPrefix = "400", maxLines = 18) {
+      let size = baseSize;
+      ctx.font = `${fontPrefix} ${size}px Arial, Helvetica, sans-serif`;
+      let lines = wrapLines(text, maxWidth, 40);
+      while (lines.length > maxLines && size > minSize) {
+        size -= 1;
+        ctx.font = `${fontPrefix} ${size}px Arial, Helvetica, sans-serif`;
+        lines = wrapLines(text, maxWidth, 40);
+      }
+      return {
+        lines: lines.slice(0, maxLines),
+        fontSize: size,
+        lineHeight: Math.round(size * 1.35)
+      };
     }
 
     function loadImg(url) {
@@ -1650,7 +1666,7 @@
       }
     }
 
-    /* ================= Fallback Vector Logos (Used only if image fails to load) ================= */
+    /* ================= Fallback Vector Logos ================= */
     function drawDgtLogo(cx, cy, s) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -1881,24 +1897,26 @@
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows(frameColor);
 
-        const gradTop = innerArea.y + innerArea.h * 0.45;
-        const gradBot = innerArea.y + innerArea.h;
-        const gFade = ctx.createLinearGradient(0, gradTop, 0, gradBot);
-        gFade.addColorStop(0, "rgba(9, 25, 47, 0)");
-        gFade.addColorStop(0.55, "rgba(9, 25, 47, 0.78)");
-        gFade.addColorStop(1, "rgba(9, 25, 47, 0.96)");
-        ctx.fillStyle = gFade;
-        ctx.fillRect(innerArea.x, gradTop, innerArea.w, gradBot - gradTop);
-
         const tx = innerArea.x + 42;
         const maxTw = innerArea.w - 84;
         ctx.save();
-        ctx.font = `900 ${isLandscape ? 38 : 42}px Arial, Helvetica, sans-serif`;
-        const tLines = wrapLines(titleText, maxTw, 2);
-        const subLines = wrapLines(descText, maxTw, 2);
+        const titleSize = isLandscape ? 36 : 40;
+        const titleLineH = titleSize + 7;
+        ctx.font = `900 ${titleSize}px Arial, Helvetica, sans-serif`;
+        const tLines = wrapLines(titleText, maxTw, 3);
+        const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", isLandscape ? 14 : 18);
 
-        const blockH = 42 + tLines.length * 46 + subLines.length * 28 + 26;
-        let cy = gradBot - blockH;
+        const blockH = 42 + (tLines.length * titleLineH) + 8 + (fitted.lines.length * fitted.lineHeight) + 22;
+        const gradBot = innerArea.y + innerArea.h;
+        let cy = Math.max(innerArea.y + 24, gradBot - blockH);
+
+        const gradTop = Math.max(innerArea.y, cy - 85);
+        const gFade = ctx.createLinearGradient(0, gradTop, 0, gradBot);
+        gFade.addColorStop(0, "rgba(9, 25, 47, 0)");
+        gFade.addColorStop(0.28, "rgba(9, 25, 47, 0.84)");
+        gFade.addColorStop(1, "rgba(9, 25, 47, 0.97)");
+        ctx.fillStyle = gFade;
+        ctx.fillRect(innerArea.x, gradTop, innerArea.w, gradBot - gradTop);
 
         ctx.fillStyle = pal.gold;
         ctx.fillRect(tx, cy, 168, 30);
@@ -1907,20 +1925,23 @@
         ctx.textAlign = "center";
         ctx.fillText(`${dm.day} ${dm.month} ${dm.year}`, tx + 84, cy + 20);
 
-        cy += 66;
+        cy += 64;
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
-        ctx.font = `900 ${isLandscape ? 38 : 42}px Arial, Helvetica, sans-serif`;
+        ctx.font = `900 ${titleSize}px Arial, Helvetica, sans-serif`;
         tLines.forEach((line) => {
           ctx.fillText(line, tx, cy);
-          cy += 46;
+          cy += titleLineH;
         });
 
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "400 20px Arial, Helvetica, sans-serif";
-        subLines.forEach((line) => {
-          ctx.fillText(line, tx, cy);
-          cy += 28;
+        cy += 4;
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+        fitted.lines.forEach((line) => {
+          if (cy < gradBot - 10) {
+            ctx.fillText(line, tx, cy);
+            cy += fitted.lineHeight;
+          }
         });
         ctx.restore();
 
@@ -1937,7 +1958,7 @@
         const margin = Math.max(pad, 36);
 
         if (isLandscape) {
-          const photoW = Math.round((W - margin * 3) * 0.56);
+          const photoW = Math.round((W - margin * 3) * 0.54);
           const photoH = workH - margin * 2;
           ctx.save();
           ctx.fillStyle = "#ffffff";
@@ -1960,37 +1981,46 @@
 
           ctx.textAlign = "left";
           ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-          ctx.font = "900 34px Arial, Helvetica, sans-serif";
+          ctx.font = "900 32px Arial, Helvetica, sans-serif";
           const hLines = wrapLines(titleText, rw, 4);
-          let ty = margin + 84;
-          hLines.forEach((line) => { ctx.fillText(line, rx, ty); ty += 42; });
+          let ty = margin + 82;
+          hLines.forEach((line) => { ctx.fillText(line, rx, ty); ty += 39; });
 
           ctx.fillStyle = pal.gold;
-          ctx.fillRect(rx, ty - 16, 90, 5);
-          ty += 22;
+          ctx.fillRect(rx, ty - 14, 90, 5);
+          ty += 20;
 
-          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.92)";
-          ctx.font = "400 20px Arial, Helvetica, sans-serif";
-          const bLines = wrapLines(descText, rw, 10);
-          bLines.forEach((line) => {
-            if (ty < workH - 24) { ctx.fillText(line, rx, ty); ty += 29; }
+          const availTextH = workH - ty - 18;
+          const maxLines = Math.max(6, Math.floor(availTextH / 22));
+          const fitted = fitParagraphLines(descText, rw, 20, 14, "400", maxLines);
+          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
+          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+          fitted.lines.forEach((line) => {
+            if (ty < workH - 14) { ctx.fillText(line, rx, ty); ty += fitted.lineHeight; }
           });
           ctx.restore();
         } else {
-          const photoH = Math.round(workH * 0.54);
-          scene = buildCellsInArea({ x: margin, y: margin, w: W - margin * 2, h: photoH });
+          const maxTw = W - margin * 2;
+          ctx.save();
+          ctx.font = "900 32px Arial, Helvetica, sans-serif";
+          const tLines = wrapLines(titleText, maxTw, 3);
+          const fitted = fitParagraphLines(descText, maxTw, 20, 15, "400", 14);
+          const textBlockH = (tLines.length * 39) + 14 + (fitted.lines.length * fitted.lineHeight) + 28;
+          const photoH = Math.max(Math.round(workH * 0.36), workH - margin * 2 - textBlockH);
+
+          scene = buildCellsInArea({ x: margin, y: margin, w: maxTw, h: photoH });
           scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
           drawDividersAndShadows("#ffffff");
 
-          let ty = margin + photoH + 46;
-          ctx.save();
+          let ty = margin + photoH + 42;
           ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-          ctx.font = "900 34px Arial, Helvetica, sans-serif";
-          wrapLines(titleText, W - margin * 2, 2).forEach((line) => { ctx.fillText(line, margin, ty); ty += 42; });
-          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.92)";
-          ctx.font = "400 21px Arial, Helvetica, sans-serif";
-          wrapLines(descText, W - margin * 2, 7).forEach((line) => {
-            if (ty < workH - 24) { ctx.fillText(line, margin, ty); ty += 30; }
+          ctx.font = "900 32px Arial, Helvetica, sans-serif";
+          tLines.forEach((line) => { ctx.fillText(line, margin, ty); ty += 39; });
+          ty += 4;
+          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
+          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+          fitted.lines.forEach((line) => {
+            if (ty < workH - 14) { ctx.fillText(line, margin, ty); ty += fitted.lineHeight; }
           });
           ctx.restore();
         }
@@ -2013,7 +2043,8 @@
         });
         ctx.restore();
 
-        const m = Math.max(pad, 44);
+        const m = Math.max(pad, 40);
+        const maxTw = W - m * 2;
         ctx.save();
         ctx.fillStyle = pal.gold;
         ctx.fillRect(m, m, 160, 32);
@@ -2024,32 +2055,35 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-        ctx.font = `900 ${isLandscape ? 36 : 42}px Arial, Helvetica, sans-serif`;
-        const headLines = wrapLines(titleText.toUpperCase(), W - m * 2, 2);
-        let curY = m + 76;
-        headLines.forEach((line) => { ctx.fillText(line, m, curY); curY += isLandscape ? 44 : 50; });
-        ctx.restore();
+        const headSize = isLandscape ? 34 : 40;
+        const headLineH = headSize + 7;
+        ctx.font = `900 ${headSize}px Arial, Helvetica, sans-serif`;
+        const headLines = wrapLines(titleText.toUpperCase(), maxTw, 3);
+        let curY = m + 72;
+        headLines.forEach((line) => { ctx.fillText(line, m, curY); curY += headLineH; });
 
-        const frameY = curY + 8;
-        const availH = H - footerH - frameY - m;
-        const frameRatio = arePhotosMostlyLandscape() ? (isLandscape ? 0.68 : 0.56) : 0.64;
-        const frameH = Math.round(availH * frameRatio);
+        // Measure full write-up first so photo frame dynamically yields space for all lines
+        const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", isLandscape ? 12 : 16);
+        const descBlockH = fitted.lines.length * fitted.lineHeight + 34;
 
-        ctx.save();
+        const frameY = curY + 6;
+        const minPhotoH = Math.round((H - footerH) * 0.36);
+        const frameH = Math.max(minPhotoH, H - footerH - frameY - descBlockH - 14);
+
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(m - 8, frameY - 8, W - m * 2 + 16, frameH + 16);
+        ctx.fillRect(m - 8, frameY - 8, maxTw + 16, frameH + 16);
         ctx.restore();
 
-        scene = buildCellsInArea({ x: m, y: frameY, w: W - m * 2, h: frameH });
+        scene = buildCellsInArea({ x: m, y: frameY, w: maxTw, h: frameH });
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows("#ffffff");
 
         ctx.save();
-        ctx.fillStyle = pal.light ? "#1e293b" : "rgba(255,255,255,0.95)";
-        ctx.font = `400 ${isLandscape ? 21 : 24}px Arial, Helvetica, sans-serif`;
-        let textY = frameY + frameH + 40;
-        wrapLines(descText, W - m * 2, isLandscape ? 4 : 9).forEach((line) => {
-          if (textY < H - footerH - 16) { ctx.fillText(line, m, textY); textY += isLandscape ? 29 : 34; }
+        ctx.fillStyle = pal.light ? "#1e293b" : "rgba(255,255,255,0.96)";
+        ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
+        let textY = frameY + frameH + 36;
+        fitted.lines.forEach((line) => {
+          if (textY < H - footerH - 12) { ctx.fillText(line, m, textY); textY += fitted.lineHeight; }
         });
         ctx.restore();
 
@@ -2059,7 +2093,7 @@
         ctx.fillStyle = pal.light ? "#f8fafc" : pal.bg2;
         ctx.fillRect(0, 0, W, H);
 
-        const m = Math.max(pad, 44);
+        const m = Math.max(pad, 40);
         const bx = W - m - 116, by = m, bw = 116, bh = 122;
         ctx.save();
         ctx.strokeStyle = pal.light ? "#0f294a" : "#ffffff";
@@ -2075,11 +2109,11 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-        ctx.font = `900 ${isLandscape ? 38 : 44}px Georgia, serif`;
+        ctx.font = `900 ${isLandscape ? 36 : 42}px Georgia, serif`;
         let dy = m + 42;
-        wrapLines(titleText.toUpperCase(), W - m * 2 - 140, 2).forEach((line) => {
+        wrapLines(titleText.toUpperCase(), W - m * 2 - 140, 3).forEach((line) => {
           ctx.fillText(line, m, dy);
-          dy += isLandscape ? 46 : 52;
+          dy += isLandscape ? 44 : 50;
         });
 
         const ruleY = Math.max(dy - 8, m + 104);
@@ -2088,19 +2122,24 @@
         ctx.fillStyle = "#16a34a"; ctx.fillRect(m + 200, ruleY, 100, 6);
         ctx.restore();
 
-        const pY = ruleY + 26;
-        const pH = H - footerH - pY - (isLandscape ? 78 : 115);
-        scene = buildCellsInArea({ x: m, y: pY, w: W - m * 2, h: pH });
+        const maxTw = W - m * 2;
+        const fitted = fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "italic 700", isLandscape ? 10 : 14);
+        const quoteBlockH = fitted.lines.length * fitted.lineHeight + 28;
+
+        const pY = ruleY + 22;
+        const minPhotoH = Math.round((H - footerH) * 0.36);
+        const pH = Math.max(minPhotoH, H - footerH - pY - quoteBlockH - 12);
+        scene = buildCellsInArea({ x: m, y: pY, w: maxTw, h: pH });
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows("#ffffff");
 
         ctx.save();
         ctx.fillStyle = pal.light ? "#1e293b" : "#f8fafc";
-        ctx.font = `italic 700 ${isLandscape ? 21 : 24}px Georgia, serif`;
+        ctx.font = `italic 700 ${fitted.fontSize}px Georgia, serif`;
         ctx.textAlign = "center";
-        let qy = pY + pH + 38;
-        wrapLines(descText, W - m * 2, 2).forEach((line) => {
-          if (qy < H - footerH - 12) { ctx.fillText(line, W / 2, qy); qy += 30; }
+        let qy = pY + pH + 34;
+        fitted.lines.forEach((line) => {
+          if (qy < H - footerH - 10) { ctx.fillText(line, W / 2, qy); qy += fitted.lineHeight; }
         });
         ctx.restore();
 
@@ -2119,7 +2158,14 @@
           ctx.restore();
         }
 
-        const bandH = showFooter ? 78 : 0;
+        const evDate = formatDisplayDate(eventDateInput.value);
+        const bannerFullText = `${titleText} — ${descText} | ${INSTITUTE_BANNER} (${evDate}) • ${OFFICIAL_SITE}`;
+        ctx.save();
+        ctx.font = "bold 21px Arial, Helvetica, sans-serif";
+        const bannerLines = showFooter ? wrapLines(bannerFullText, W - 72, 4) : [];
+        ctx.restore();
+
+        const bandH = showFooter ? Math.max(76, bannerLines.length * 28 + 24) : 0;
         const A = { x: pad, y: pad, w: W - 2 * pad, h: H - bandH - 2 * pad };
         scene = buildCellsInArea(A);
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
@@ -2129,14 +2175,16 @@
           ctx.fillStyle = $("bandColor").value;
           ctx.fillRect(0, H - bandH, W, bandH);
           ctx.save();
-          ctx.font = "bold 25px Arial, Helvetica, sans-serif";
+          ctx.font = "bold 21px Arial, Helvetica, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillStyle = $("labelColor").value;
-          const evDate = formatDisplayDate(eventDateInput.value);
-          let t = `${titleText}  |  ${INSTITUTE_BANNER} (${evDate})  •  ${OFFICIAL_SITE}`;
-          while (ctx.measureText(t).width > W - 60 && t.length > 4) t = t.slice(0, -2) + "…";
-          ctx.fillText(t, W / 2, H - bandH / 2);
+          const totalTextH = bannerLines.length * 28;
+          let by = H - bandH + (bandH - totalTextH) / 2 + 14;
+          bannerLines.forEach((line) => {
+            ctx.fillText(line, W / 2, by);
+            by += 28;
+          });
           ctx.restore();
         }
       }
