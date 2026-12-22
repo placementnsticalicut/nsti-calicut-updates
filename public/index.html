@@ -420,6 +420,24 @@
       margin-top: 1.5rem;
     }
 
+    /* Single Shared Story Card View (?id=...) */
+    .grid.single-story-view {
+      grid-template-columns: minmax(0, 680px);
+      justify-content: center;
+    }
+    .single-story-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      padding: 0.55rem 0.85rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--primary);
+    }
+
     /* Toast Banner */
     #toastBanner {
       position: fixed;
@@ -1053,6 +1071,7 @@
     let lastVisibleDoc = null;
     let hasMoreDocs = false;
     let isLoadingPage = false;
+    let focusedStoryId = null;
 
     let activeModalItem = null;
     let viewingPhotoIndex = 0;
@@ -2505,7 +2524,6 @@
       });
     }
 
-    // Always shares the Story Link (no ?photo= parameter when sharing from the cover/collage)
     async function shareEventToSocial(item, photoSources, photoIdx = 0) {
       const displayDate = formatDisplayDate(item.eventDate);
       const deepLink = getEventShareUrl(item.id, photoIdx);
@@ -2699,7 +2717,7 @@
       }
     });
 
-    /* ================= Fast Paginated Feed & Instant Deep-Link Loader ================= */
+    /* ================= Fast Paginated Feed & Story Card Focus View ================= */
     monthFilter.addEventListener("change", () => {
       resetFilterBtn.classList.toggle("hidden", !monthFilter.value);
       renderUpdatesFeed();
@@ -2723,17 +2741,30 @@
       return { id: docSnap.id, ...d, eventDate: d.eventDate || fallbackDate };
     }
 
-    async function fetchSingleEventInstant(targetId, photoIdx = 0) {
+    function showAllUpdatesFromFocus() {
+      focusedStoryId = null;
+      const url = new URL(window.location.href);
+      url.searchParams.delete("id");
+      url.searchParams.delete("photo");
+      window.history.replaceState({}, "", url.toString());
+      updatesGrid.classList.remove("single-story-view");
+      const banner = $("singleStoryBanner");
+      if (banner) banner.remove();
+      if (!allUpdatesCache.length || allUpdatesCache.length < 2) {
+        fetchUpdatesPage(true);
+      } else {
+        renderUpdatesFeed();
+      }
+    }
+
+    async function fetchSingleEventInstant(targetId) {
       try {
         const snap = await getDoc(doc(db, "updates", targetId));
         if (!snap.exists()) return false;
         const item = normalizeDocData(snap);
-        if (!allUpdatesCache.some((x) => x.id === item.id)) {
-          allUpdatesCache.unshift(item);
-          renderUpdatesFeed();
-        }
-        // Open directly in Story + Collage View (startInPhotoOnly = false)
-        openLightbox(item, photoIdx, false, false);
+        focusedStoryId = item.id;
+        allUpdatesCache = [item];
+        renderUpdatesFeed();
         return true;
       } catch (err) {
         console.error("Single event fetch failed:", err);
@@ -2755,18 +2786,19 @@
       }
 
       try {
+        // Order by createdAt so older posts without eventDate are NOT excluded by Firestore
         let q;
         if (lastVisibleDoc) {
           q = query(
             collection(db, "updates"),
-            orderBy("eventDate", "desc"),
+            orderBy("createdAt", "desc"),
             startAfter(lastVisibleDoc),
             limit(PAGE_SIZE)
           );
         } else {
           q = query(
             collection(db, "updates"),
-            orderBy("eventDate", "desc"),
+            orderBy("createdAt", "desc"),
             limit(PAGE_SIZE)
           );
         }
@@ -2786,12 +2818,21 @@
 
         renderUpdatesFeed();
       } catch (err) {
-        statusBar.textContent = "Could not load updates: " + err.message;
+        // Fallback if any document lacks createdAt
+        try {
+          const snap = await getDocs(collection(db, "updates"));
+          allUpdatesCache = snap.docs.map(normalizeDocData);
+          allUpdatesCache.sort((a, b) => (b.eventDate || "").localeCompare(a.eventDate || ""));
+          hasMoreDocs = false;
+          renderUpdatesFeed();
+        } catch (fallbackErr) {
+          statusBar.textContent = "Could not load updates: " + fallbackErr.message;
+        }
       } finally {
         isLoadingPage = false;
         loadMoreBtn.disabled = false;
         loadMoreBtn.textContent = "Load Older Updates";
-        loadMoreWrap.classList.toggle("hidden", !hasMoreDocs);
+        loadMoreWrap.classList.toggle("hidden", !hasMoreDocs || Boolean(focusedStoryId));
       }
     }
 
@@ -2825,10 +2866,29 @@
     }
 
     function renderUpdatesFeed() {
+      const existingBanner = $("singleStoryBanner");
+      if (existingBanner) existingBanner.remove();
+
       const selectedMonth = monthFilter.value;
-      const filtered = selectedMonth
-        ? allUpdatesCache.filter((item) => (item.eventDate || "").startsWith(selectedMonth))
-        : allUpdatesCache;
+      let filtered;
+      if (focusedStoryId) {
+        filtered = allUpdatesCache.filter((item) => item.id === focusedStoryId);
+        updatesGrid.classList.add("single-story-view");
+        const banner = document.createElement("div");
+        banner.id = "singleStoryBanner";
+        banner.className = "single-story-banner";
+        banner.innerHTML = `
+          <span><strong>Shared Event Story</strong></span>
+          <button type="button" class="btn btn-secondary" id="viewAllUpdatesBtn">← View All Updates</button>
+        `;
+        updatesGrid.parentNode.insertBefore(banner, updatesGrid);
+        banner.querySelector("#viewAllUpdatesBtn").addEventListener("click", showAllUpdatesFromFocus);
+      } else {
+        updatesGrid.classList.remove("single-story-view");
+        filtered = selectedMonth
+          ? allUpdatesCache.filter((item) => (item.eventDate || "").startsWith(selectedMonth))
+          : allUpdatesCache;
+      }
 
       updatesGrid.innerHTML = "";
       if (!filtered.length) {
@@ -2836,7 +2896,9 @@
         return;
       }
 
-      statusBar.textContent = `Showing ${filtered.length} latest update(s)`;
+      statusBar.textContent = focusedStoryId
+        ? "Showing shared story"
+        : `Showing ${filtered.length} latest update(s)`;
 
       filtered.forEach((item) => {
         const displayDate = formatDisplayDate(item.eventDate);
@@ -2867,7 +2929,6 @@
           </div>
         `;
 
-        // Open in Story + Collage view (not photo-only) by default
         const imgWrap = card.querySelector(".card-img-wrap");
         if (imgWrap) imgWrap.addEventListener("click", () => openLightbox(item, 0, true, false));
 
@@ -2880,7 +2941,6 @@
         });
 
         card.querySelector(".wa-share-btn").addEventListener("click", () => {
-          // Send the collage/cover first so the WhatsApp share highlights the collage + story link
           const coverPic = gallery.slice(0, 1).map((g) => g.src);
           shareToWhatsAppWithPhotos(item, coverPic, 0);
         });
@@ -2892,12 +2952,11 @@
 
         if (isEditor) {
           card.querySelector(".edit-btn").addEventListener("click", () => startEditingItem(item));
-
           card.querySelector(".delete-btn").addEventListener("click", async () => {
             if (!confirm("Delete this update?")) return;
             if (editingDocId === item.id) cancelEditingMode(true);
             await deleteDoc(doc(db, "updates", item.id));
-            await fetchUpdatesPage(true);
+            showAllUpdatesFromFocus();
           });
         }
         updatesGrid.appendChild(card);
@@ -3131,16 +3190,13 @@
       $("lightboxModal").classList.add("hidden");
     });
 
-    // Startup: if opened via a WhatsApp shared link (?id=...), load ONLY that story first for instant display
     (async function init() {
       const params = new URLSearchParams(window.location.search);
       const targetId = params.get("id");
-      const photoIdx = parseInt(params.get("photo") || "0", 10) || 0;
 
       if (targetId) {
-        await fetchSingleEventInstant(targetId, photoIdx);
-        // Load the recent feed lazily in the background
-        fetchUpdatesPage(false);
+        const ok = await fetchSingleEventInstant(targetId);
+        if (!ok) await fetchUpdatesPage(true);
       } else {
         await fetchUpdatesPage(true);
       }
