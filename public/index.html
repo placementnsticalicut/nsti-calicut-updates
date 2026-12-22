@@ -68,8 +68,8 @@
       font-size: 0.78rem;
     }
     .btn-mini {
-      padding: 5px 8px;
-      font-size: 0.76rem;
+      padding: 5px 9px;
+      font-size: 0.78rem;
       border-radius: 6px;
       background: #e9eef7;
       color: #172033;
@@ -80,7 +80,6 @@
     .btn-mini:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-mini.danger { background: #fde8e8; color: #a11; }
     .btn-mini.primary { background: #dbeafe; color: #1d4ed8; }
-    .btn-mini.preview-active { background: #155eef; color: #ffffff; }
     .btn-danger { background: #dc2626; padding: 0.36rem 0.65rem; font-size: 0.78rem; }
     .btn-wa { background: #16a34a; padding: 0.36rem 0.65rem; font-size: 0.78rem; }
     .btn-social { background: #155eef; padding: 0.36rem 0.68rem; font-size: 0.78rem; }
@@ -109,7 +108,7 @@
     @media (max-width: 640px) { .form-row-2 { grid-template-columns: 1fr; } }
     .form-group { margin-bottom: 0.9rem; }
     label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.35rem; }
-    label.chk { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 6px 0 0; cursor: pointer; font-size: 0.82rem; }
+    label.chk { font-weight: 400; display: flex; gap: 8px; align-items: center; margin: 6px 0 0; cursor: pointer; font-size: 0.84rem; }
     input[type="text"], input[type="email"], input[type="date"], input[type="number"], input[type="url"], select, textarea {
       width: 100%;
       padding: 0.52rem 0.7rem;
@@ -119,7 +118,7 @@
       font-family: inherit;
       background: #fff;
     }
-    input[type="color"] { width: 46px; height: 32px; border: 1px solid #bbc5d4; border-radius: 6px; background: transparent; cursor: pointer; }
+    input[type="color"] { width: 52px; height: 36px; border: 1px solid #bbc5d4; border-radius: 6px; background: transparent; cursor: pointer; }
     input[type="range"] { width: 100%; accent-color: var(--accent); }
     textarea { min-height: 82px; resize: vertical; }
     .row { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; }
@@ -240,19 +239,7 @@
     }
     .mode-pills label:has(input:checked) { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 700; }
     .mode-pills input { margin: 0; }
-    .preview-mode-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: #0f294a;
-      color: #ffffff;
-      padding: 0.55rem 0.85rem;
-      border-radius: 10px 10px 0 0;
-      font-size: 0.84rem;
-    }
-    .preview-wrap { overflow-x: auto; background: #e2e8f0; padding: 12px; border-radius: 0 0 10px 10px; }
+    .preview-wrap { overflow-x: auto; background: #e2e8f0; padding: 12px; border-radius: 10px; }
     #collageCanvas {
       display: block;
       width: 100%;
@@ -281,7 +268,7 @@
     }
     .photo-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -291,20 +278,15 @@
       border-radius: 9px;
       padding: 8px;
       font-size: 0.82rem;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
     }
     .thumb-card.in-collage {
       border-color: var(--accent);
       background: #f8fbff;
     }
     .thumb-card.gallery-only {
-      border-color: #94a3b8;
+      opacity: 0.88;
       border-style: dashed;
-    }
-    .thumb-card.being-previewed {
-      border-color: #d97706 !important;
-      border-style: solid !important;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
     }
     .thumb-card img {
       width: 100%;
@@ -331,32 +313,6 @@
     .thumb-card.gallery-only .collage-check-row {
       background: #f1f5f9;
       color: #475569;
-    }
-    .gallery-tpl-wrap {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 6px;
-      padding: 6px;
-      margin-bottom: 6px;
-    }
-    .gallery-tpl-wrap label {
-      font-size: 0.72rem;
-      color: #92400e;
-      margin-bottom: 3px;
-    }
-    .gallery-tpl-select, .gallery-text-mode-select {
-      padding: 0.32rem 0.45rem !important;
-      font-size: 0.78rem !important;
-      border-color: #f59e0b !important;
-      background: #ffffff !important;
-      margin-bottom: 5px;
-    }
-    .gallery-custom-text {
-      min-height: 54px !important;
-      font-size: 0.78rem !important;
-      padding: 0.35rem 0.5rem !important;
-      border-color: #93c5fd !important;
-      margin-top: 2px;
     }
     .thumb-card .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px; font-weight: 700; }
     .thumb-card .photo-label-input {
@@ -458,6 +414,11 @@
       align-items: center;
       gap: 0.42rem;
     }
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
 
     /* Toast Banner */
     #toastBanner {
@@ -558,6 +519,7 @@
       border-color: #dc2626;
     }
 
+    /* Full-Screen Image Stage with Prev/Next Buttons & Floating Exit Pill */
     .modal-stage {
       position: relative;
       flex: 1;
@@ -580,6 +542,7 @@
       cursor: pointer;
     }
 
+    /* Floating Exit Photo View Pill (Shown Only in True Full-Screen Photo View) */
     .exit-photo-pill {
       position: absolute;
       top: 12px;
@@ -634,6 +597,7 @@
     .nav-prev { left: 10px; }
     .nav-next { right: 10px; }
 
+    /* Active Photo Label Caption Overlay */
     .photo-caption-overlay {
       position: absolute;
       bottom: 14px;
@@ -652,6 +616,7 @@
       z-index: 9;
     }
 
+    /* True Full-Screen Photo-Only Mode (Hides Top Title Bar & Bottom Drawer) */
     #lightboxModal.photo-only .modal-top-bar,
     #lightboxModal.photo-only .modal-bottom-drawer {
       display: none !important;
@@ -663,12 +628,13 @@
       flex: 1;
     }
 
+    /* Bottom Drawer for Thumbnails, Event Description & Share Actions */
     .modal-bottom-drawer {
       background: #ffffff;
       color: #172033;
-      padding: 0.65rem 1rem 0.85rem;
+      padding: 0.7rem 1rem 0.9rem;
       border-top: 1px solid #cbd5e1;
-      max-height: 42vh;
+      max-height: 46vh;
       overflow-y: auto;
       flex-shrink: 0;
     }
@@ -757,6 +723,7 @@
           </div>
         </div>
 
+        <!-- Separate AI Prompt Area -->
         <div class="ai-box">
           <div class="row" style="justify-content:space-between; margin-bottom:0.35rem;">
             <label for="aiPromptInput" style="margin:0; color:var(--primary);">AI Text Generator Prompt (Write key points for AI description)</label>
@@ -767,17 +734,18 @@
         </div>
 
         <div class="form-group">
-          <label for="descInput">Main Event Description / Write-Up</label>
+          <label for="descInput">Description / Caption</label>
           <textarea id="descInput" placeholder="Generated AI text will appear here, or type directly..." required></textarea>
         </div>
 
+        <!-- Existing Media Notice when Editing -->
         <div id="existingMediaBar" class="existing-media-bar hidden">
           <div class="existing-media-header">
             <div class="row">
               <img id="existingMediaThumb" alt="Current Photo" />
               <div>
                 <strong id="existingMediaText">Current published photo(s) kept automatically.</strong>
-                <div style="font-size:0.76rem;">Click "Regenerate Poster / Edit Collage Selection" to choose templates or text per photo, or edit labels below.</div>
+                <div style="font-size:0.76rem;">Click "Regenerate Poster / Edit Collage Selection" to choose which photos go into the collage or change template, or edit labels below.</div>
               </div>
             </div>
             <div class="row">
@@ -789,14 +757,14 @@
         </div>
 
         <div class="form-group" id="dropZone">
-          <label for="files">Upload Photos (1–10 photos — tick which photos go into the Cover Collage; unticked photos can each use their own template &amp; text)</label>
+          <label for="files">Upload Photos (1–10 photos — tick which photos go into the Collage/Cover; the rest remain viewable as individual photos)</label>
           <input id="files" type="file" accept="image/*" multiple />
-          <div class="note">Unticked "Gallery Only" photos let you choose an individual preset template, include or exclude write-up text, or enter custom text per photo and preview each slide.</div>
+          <div class="note">Select multiple photos at once or drag files onto this panel. You can select specific photos for the cover collage (with or without a preset template) while keeping all uploaded photos viewable in the gallery.</div>
 
           <div id="collageStudio" class="collage-studio hidden">
             <div class="studio-grid">
               <div>
-                <label for="posterStyle">1. Cover Collage Template</label>
+                <label for="posterStyle">1. Preset Template / Cover Mode</label>
                 <select id="posterStyle">
                   <option value="free-frame">Free Collage with Frame (Clean Gallery)</option>
                   <option value="raw-photo">No Preset Template (Plain Photo Only)</option>
@@ -877,15 +845,14 @@
                 <label class="chk"><input id="showFooterStrip" type="checkbox" checked /> Include NSTI Calicut footer bar</label>
               </div>
               <div>
-                <label>8. Text &amp; Custom Colors</label>
-                <label class="chk" style="margin-top:0; margin-bottom:6px;"><input id="includeCoverText" type="checkbox" checked /> Include write-up text on Cover</label>
+                <label>8. Custom Colors &amp; Reset</label>
                 <div class="row">
-                  <div><span style="font-size:0.7rem; color:var(--muted);">Frame</span><br><input id="gapColor" type="color" value="#ffffff" /></div>
-                  <div><span style="font-size:0.7rem; color:var(--muted);">Accent</span><br><input id="bandColor" type="color" value="#0f294a" /></div>
-                  <div><span style="font-size:0.7rem; color:var(--muted);">Text</span><br><input id="labelColor" type="color" value="#ffffff" /></div>
+                  <div><span style="font-size:0.72rem; color:var(--muted);">Frame</span><br><input id="gapColor" type="color" value="#ffffff" /></div>
+                  <div><span style="font-size:0.72rem; color:var(--muted);">Accent</span><br><input id="bandColor" type="color" value="#0f294a" /></div>
+                  <div><span style="font-size:0.72rem; color:var(--muted);">Text</span><br><input id="labelColor" type="color" value="#ffffff" /></div>
                 </div>
-                <div class="row" style="margin-top:6px;">
-                  <button type="button" class="btn-mini" id="resetStudioBtn">Reset</button>
+                <div class="row" style="margin-top:8px;">
+                  <button type="button" class="btn-mini" id="resetStudioBtn">Reset Framing</button>
                   <button type="button" class="btn-mini danger" id="clearPhotosBtn">Remove All</button>
                 </div>
               </div>
@@ -896,10 +863,6 @@
               <label><input type="radio" name="dragMode" value="swap" /> ⇄ Drag = Swap photo to another slot</label>
             </div>
 
-            <div class="preview-mode-bar">
-              <span id="previewBannerText"><strong>Live Preview:</strong> Main Cover Collage</span>
-              <button type="button" id="backToCoverPreviewBtn" class="btn-mini primary hidden">Back to Cover Collage Preview</button>
-            </div>
             <div class="preview-wrap">
               <canvas id="collageCanvas" width="1600" height="1000"></canvas>
             </div>
@@ -908,11 +871,11 @@
               <span id="collageSelectionStatus"><strong>Cover Collage:</strong> 0 selected • <strong>Gallery Only:</strong> 0</span>
               <div class="row">
                 <button type="button" class="btn-mini primary" id="selectAllCollageBtn">Select All for Collage</button>
-                <button type="button" class="btn-mini" id="selectFirstOnlyBtn">1st Photo Only (Rest Individual)</button>
+                <button type="button" class="btn-mini" id="selectFirstOnlyBtn">1st Photo Only (Rest Viewable)</button>
               </div>
             </div>
 
-            <p class="note"><b>Independent Slide Controls:</b> Untick <b>Include in Collage / Cover</b> on any photo to choose its own template, toggle or edit its write-up text, and click <b>Preview</b>.</p>
+            <p class="note"><b>Interactive Preview:</b> Tick <b>Include in Collage / Cover</b> on the photos you want in the cover. Unchecked photos are still saved so viewers can swipe through them in full screen.</p>
             <div id="photoList" class="photo-list"></div>
           </div>
         </div>
@@ -940,11 +903,14 @@
     </div>
 
     <section id="updatesGrid" class="grid"></section>
+    <div id="loadMoreWrap" class="load-more-wrap hidden">
+      <button type="button" id="loadMoreBtn" class="btn btn-secondary" style="padding:0.6rem 1.4rem; font-size:0.88rem;">Load Older Updates</button>
+    </div>
   </main>
 
   <div id="toastBanner" class="hidden"></div>
 
-  <!-- Full-Screen Photo Lightbox -->
+  <!-- Story & Collage Lightbox (with Full-Photo Toggle) -->
   <div id="lightboxModal" class="modal hidden">
     <div class="modal-inner">
       <div class="modal-top-bar">
@@ -978,9 +944,9 @@
           <div id="modalGalleryStrip" class="modal-gallery-strip"></div>
         </div>
 
-        <p id="modalDesc" style="margin-top:0.45rem; white-space:pre-line; font-size:0.88rem; color:#334155;"></p>
+        <p id="modalDesc" style="margin-top:0.5rem; white-space:pre-line; font-size:0.9rem; color:#1e293b;"></p>
 
-        <div class="row" style="margin-top:0.65rem; padding-top:0.55rem; border-top:1px solid var(--border);">
+        <div class="row" style="margin-top:0.7rem; padding-top:0.55rem; border-top:1px solid var(--border);">
           <button type="button" id="modalSocialShareBtn" class="btn btn-social">Share Event &amp; Photo</button>
           <button type="button" id="modalShareCheckedBtn" class="btn btn-wa">WhatsApp</button>
           <button type="button" id="modalCopyPhotoLinkBtn" class="btn btn-secondary">Copy Link</button>
@@ -993,7 +959,10 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, getDoc, setDoc, updateDoc, deleteDoc, doc,
+      serverTimestamp, query, orderBy, limit, startAfter
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBlZ-3j4fugUmGxTmB2ilMnsMX0M6GdDWg",
@@ -1008,6 +977,7 @@
     const SUPER_ADMINS = ["oneplusme25@gmail.com", "prasadum@gmail.com"];
     const INSTITUTE_BANNER = "National Skill Training Institute Calicut, Kozhikode, Keralam/DGT/MSDE";
     const OFFICIAL_SITE = "https://nsticalicut.dgt.gov.in";
+    const PAGE_SIZE = 6;
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -1017,6 +987,7 @@
     const canvas = $("collageCanvas");
     const ctx = canvas.getContext("2d");
 
+    // Preload High-Resolution Official Logos from Repository Root
     const FOOTER_LOGOS = { dgt: null, skill: null, iti: null };
     [
       ["dgt", "./nsti_logo_4000px_sharp (1).png"],
@@ -1058,6 +1029,8 @@
     const formStatus = $("formStatus");
     const statusBar = $("statusBar");
     const updatesGrid = $("updatesGrid");
+    const loadMoreWrap = $("loadMoreWrap");
+    const loadMoreBtn = $("loadMoreBtn");
     const aiCaptionBtn = $("aiCaptionBtn");
     const aiPromptInput = $("aiPromptInput");
     const aiStatus = $("aiStatus");
@@ -1077,10 +1050,15 @@
     let colleagueEditors = [];
 
     let allUpdatesCache = [];
+    let lastVisibleDoc = null;
+    let hasMoreDocs = false;
+    let isLoadingPage = false;
+
     let activeModalItem = null;
     let viewingPhotoIndex = 0;
     let checkedIndices = new Set([0]);
 
+    // Edit Mode State
     let editingDocId = null;
     let preservedImageUrl = "";
     let preservedPhotos = [];
@@ -1140,7 +1118,6 @@
 
       photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
       photos = [];
-      previewPhotoIdx = null;
       $("files").value = "";
       $("collageStudio").classList.add("hidden");
 
@@ -1183,7 +1160,6 @@
       try {
         photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
         photos = [];
-        previewPhotoIdx = null;
         for (let i = 0; i < preservedPhotos.length && i < MAX; i++) {
           const src = preservedPhotos[i];
           const img = await loadImg(src);
@@ -1193,9 +1169,6 @@
             name: `Saved Photo ${i + 1}`,
             label: preservedPhotoLabels[i] || "",
             inCollage: true,
-            galleryStyle: "inherit",
-            textMode: "main",
-            customText: "",
             full: { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight },
             fx: 0.5,
             fy: 0.5,
@@ -1211,7 +1184,7 @@
         $("collageStudio").classList.remove("hidden");
         draw();
         renderThumbs();
-        showToast("Photos loaded! Untick any photo to choose its template & text options.", 6500);
+        showToast("Photos loaded! Tick/untick which photos go into the collage, choose a template (or Plain Photo), and click Save Changes.", 6500);
       } catch (err) {
         alert("Could not load saved photos into studio: " + err.message);
       } finally {
@@ -1241,7 +1214,6 @@
         formStatus.textContent = "";
         photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
         photos = [];
-        previewPhotoIdx = null;
         $("collageStudio").classList.add("hidden");
       }
     }
@@ -1363,83 +1335,33 @@
     let W = 1600, H = 1000;
     let photos = [], scene = null, heroFrac = 0.58, widthMode = "smart";
     let drag = null, hover = null;
-    let previewPhotoIdx = null; // null = Main Cover Collage; number = individual photo preview
 
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const dragMode = () => document.querySelector("input[name=dragMode]:checked").value;
-
-    const activeCanvasPhotos = () => {
-      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
-        return [photos[previewPhotoIdx]];
-      }
+    const collagePhotos = () => {
       const selected = photos.filter((p) => p.inCollage);
       return selected.length ? selected : (photos.length ? [photos[0]] : []);
     };
 
-    function getEffectiveStyleForPreview() {
-      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
-        const gs = photos[previewPhotoIdx].galleryStyle || "inherit";
-        return gs === "inherit" ? $("posterStyle").value : gs;
-      }
-      return $("posterStyle").value;
-    }
-
-    function getEffectiveDescriptionForPreview() {
-      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
-        const p = photos[previewPhotoIdx];
-        const mode = p.textMode || "main";
-        if (mode === "none") return "";
-        if (mode === "custom") return (p.customText || "").trim();
-        return descInput.value.trim();
-      }
-      return $("includeCoverText").checked ? descInput.value.trim() : "";
-    }
-
-    function updatePreviewBannerUI() {
-      const banner = $("previewBannerText");
-      const backBtn = $("backToCoverPreviewBtn");
-      if (previewPhotoIdx !== null && photos[previewPhotoIdx]) {
-        const p = photos[previewPhotoIdx];
-        const tplSelect = document.querySelector(`.gallery-tpl-select[data-idx="${previewPhotoIdx}"]`);
-        const tplName = tplSelect
-          ? tplSelect.options[tplSelect.selectedIndex].text
-          : $("posterStyle").options[$("posterStyle").selectedIndex].text;
-        banner.innerHTML = `<strong>Previewing Photo ${previewPhotoIdx + 1}:</strong> ${p.name} &nbsp;•&nbsp; <em>${tplName}</em>`;
-        backBtn.classList.remove("hidden");
-      } else {
-        banner.innerHTML = `<strong>Live Preview:</strong> Main Cover Collage`;
-        backBtn.classList.add("hidden");
-      }
-    }
-
-    $("backToCoverPreviewBtn").addEventListener("click", () => {
-      previewPhotoIdx = null;
-      draw();
-      renderThumbs();
-    });
-
     function updateCollageSelectionSummary() {
       const inCount = photos.filter((p) => p.inCollage).length;
       const galleryOnlyCount = Math.max(0, photos.length - inCount);
-      $("collageSelectionStatus").innerHTML = `<strong>Cover Collage:</strong> ${inCount} photo(s) • <strong>Gallery Only (Independent Slides):</strong> ${galleryOnlyCount} photo(s)`;
+      $("collageSelectionStatus").innerHTML = `<strong>Cover Collage:</strong> ${inCount} photo(s) • <strong>Gallery Only (Viewable):</strong> ${galleryOnlyCount} photo(s)`;
     }
 
     $("selectAllCollageBtn").addEventListener("click", () => {
       photos.forEach((p) => (p.inCollage = true));
-      previewPhotoIdx = null;
       draw();
       renderThumbs();
     });
 
     $("selectFirstOnlyBtn").addEventListener("click", () => {
       photos.forEach((p, idx) => (p.inCollage = idx === 0));
-      previewPhotoIdx = null;
       draw();
       renderThumbs();
     });
 
-    function wrapLines(text, maxWidth, maxLines = 24) {
-      const safeMaxW = Math.max(60, maxWidth - 16);
+    function wrapLines(text, maxWidth, maxLines = 10) {
       const paragraphs = (text || "").split(/\n+/);
       const out = [];
       for (const para of paragraphs) {
@@ -1447,7 +1369,7 @@
         let line = "";
         for (const word of words) {
           const test = line ? line + " " + word : word;
-          if (ctx.measureText(test).width > safeMaxW && line) {
+          if (ctx.measureText(test).width > maxWidth && line) {
             out.push(line);
             line = word;
             if (out.length >= maxLines) return out;
@@ -1461,27 +1383,6 @@
         }
       }
       return out;
-    }
-
-    function fitParagraphLines(text, maxWidth, baseSize, minSize, fontPrefix = "400", fontFamily = "Arial, Helvetica, sans-serif", maxLines = 18) {
-      if (!text || !text.trim()) {
-        return { lines: [], fontSize: baseSize, lineHeight: Math.round(baseSize * 1.35) };
-      }
-      let size = baseSize;
-      ctx.font = `${fontPrefix} ${size}px ${fontFamily}`;
-      let lines = wrapLines(text, maxWidth, 40);
-      while (lines.length > maxLines && size > minSize) {
-        size -= 1;
-        ctx.font = `${fontPrefix} ${size}px ${fontFamily}`;
-        lines = wrapLines(text, maxWidth, 40);
-      }
-      ctx.font = `${fontPrefix} ${size}px ${fontFamily}`;
-      lines = wrapLines(text, maxWidth, maxLines);
-      return {
-        lines,
-        fontSize: size,
-        lineHeight: Math.round(size * 1.35)
-      };
     }
 
     function loadImg(url) {
@@ -1550,9 +1451,6 @@
             name: f.name,
             label: "",
             inCollage: true,
-            galleryStyle: "inherit",
-            textMode: "main",
-            customText: "",
             full: { sx: 0, sy: 0, sw: img.naturalWidth, sh: img.naturalHeight },
             fx: 0.5,
             fy: 0.5,
@@ -1613,14 +1511,14 @@
     }
 
     function arePhotosMostlyLandscape() {
-      const activePhotos = activeCanvasPhotos();
+      const activePhotos = collagePhotos();
       if (!activePhotos.length) return true;
       const avgRatio = activePhotos.reduce((s, p) => s + photoAspect(p), 0) / activePhotos.length;
       return avgRatio >= 1.12;
     }
 
     function buildCellsInArea(A) {
-      const activePhotos = activeCanvasPhotos();
+      const activePhotos = collagePhotos();
       const n = activePhotos.length;
       const S = { cells: [], strokes: [], lines: [], dividers: [], k: 0, A };
       const all = activePhotos.map((_, i) => i);
@@ -1698,9 +1596,8 @@
     }
 
     function cellPath(c) {
-      const style = getEffectiveStyleForPreview();
-      const p = new Path2D(), g = style === "raw-photo" ? 0 : clamp(Number($("gap").value) || 0, 0, 40);
-      if (isCard() && style !== "raw-photo") {
+      const p = new Path2D(), g = $("posterStyle").value === "raw-photo" ? 0 : clamp(Number($("gap").value) || 0, 0, 40);
+      if (isCard() && $("posterStyle").value !== "raw-photo") {
         const ins = Math.max(g / 2, 2), x = c.L(0) + ins, y = c.y0 + ins, w = c.R(0) - c.L(0) - 2 * ins, h = c.y1 - c.y0 - 2 * ins;
         if (shapeV() === "oval") {
           p.ellipse(x + w / 2, y + h / 2, Math.max(1, w / 2), Math.max(1, h / 2), 0, 0, Math.PI * 2);
@@ -1771,6 +1668,7 @@
       }
     }
 
+    /* ================= Fallback Vector Logos (Used only if image fails to load) ================= */
     function drawDgtLogo(cx, cy, s) {
       ctx.save();
       ctx.translate(cx, cy);
@@ -1898,8 +1796,7 @@
     }
 
     function draw(forExport) {
-      updatePreviewBannerUI();
-      const activePhotos = activeCanvasPhotos();
+      const activePhotos = collagePhotos();
       if (!activePhotos.length) {
         applyOrientationDims();
         ctx.clearRect(0, 0, W, H);
@@ -1907,16 +1804,11 @@
         return;
       }
 
-      const style = getEffectiveStyleForPreview();
-      const activeLabel = (previewPhotoIdx !== null && photos[previewPhotoIdx]?.label)
-        ? photos[previewPhotoIdx].label.trim()
-        : "";
-      const descText = getEffectiveDescriptionForPreview();
-      const hasDesc = descText.length > 0;
+      const style = $("posterStyle").value;
 
-      // Plain Photo Only (No Preset Template) — optionally overlays custom text bar at bottom if user typed text
+      // No Preset Template (Plain Photo Only)
       if (style === "raw-photo") {
-        const showFooter = previewPhotoIdx === null ? $("showFooterStrip").checked : false;
+        const showFooter = $("showFooterStrip").checked;
         if (activePhotos.length === 1) {
           const b = activePhotos[0].box;
           const maxW = 1600;
@@ -1930,35 +1822,6 @@
           ctx.clearRect(0, 0, W, H);
           scene = buildCellsInArea({ x: 0, y: 0, w: W, h: imgH });
           scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
-
-          // If user chose "Custom Write-Up" or "Main Write-Up" on a plain photo, draw clean bottom caption strip
-          if (previewPhotoIdx !== null && (activeLabel || hasDesc)) {
-            const fitted = fitParagraphLines(descText, W - 72, 20, 14, "400", "Arial, Helvetica, sans-serif", 8);
-            const stripH = (activeLabel ? 36 : 0) + (fitted.lines.length * fitted.lineHeight) + 28;
-            const sy = imgH - stripH;
-            const g = ctx.createLinearGradient(0, sy - 30, 0, imgH);
-            g.addColorStop(0, "rgba(9,25,47,0)");
-            g.addColorStop(0.25, "rgba(9,25,47,0.85)");
-            g.addColorStop(1, "rgba(9,25,47,0.96)");
-            ctx.fillStyle = g;
-            ctx.fillRect(0, sy - 30, W, stripH + 30);
-
-            let ty = sy + 24;
-            ctx.textAlign = "left";
-            if (activeLabel) {
-              ctx.fillStyle = "#facc15";
-              ctx.font = "900 24px Arial, Helvetica, sans-serif";
-              ctx.fillText(activeLabel, 36, ty, W - 72);
-              ty += 32;
-            }
-            ctx.fillStyle = "#ffffff";
-            ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-            fitted.lines.forEach((l) => {
-              ctx.fillText(l, 36, ty);
-              ty += fitted.lineHeight;
-            });
-          }
-
           if (showFooter) drawInstitutionalFooter(imgH, footerH, "#0f294a");
         } else {
           applyOrientationDims();
@@ -1991,8 +1854,8 @@
       };
       const pal = palettes[$("posterTheme").value] || palettes.navy;
 
-      const baseTitle = titleInput.value.trim() || "Campus Event Update at NSTI Calicut";
-      const titleText = activeLabel ? `${baseTitle} — ${activeLabel}` : baseTitle;
+      const titleText = titleInput.value.trim() || "Campus Event Update at NSTI Calicut";
+      const descText = descInput.value.trim() || "Highlights from National Skill Training Institute Calicut, Kozhikode, Keralam.";
       const dm = getDayAndMonth(eventDateInput.value);
 
       if (style === "free-frame") {
@@ -2009,6 +1872,7 @@
         }
 
         const innerArea = { x: pad, y: pad, w: W - 2 * pad, h: H - footerH - 2 * pad };
+
         if (pad > 0) {
           ctx.save();
           ctx.shadowColor = "rgba(15, 23, 42, 0.22)";
@@ -2023,32 +1887,6 @@
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows(frameColor);
 
-        if (activeLabel || (previewPhotoIdx !== null && hasDesc)) {
-          ctx.save();
-          const fitted = hasDesc
-            ? fitParagraphLines(descText, innerArea.w - 64, 19, 14, "400", "Arial, Helvetica, sans-serif", 6)
-            : { lines: [], fontSize: 19, lineHeight: 25 };
-          const barH = (activeLabel ? 36 : 0) + (fitted.lines.length * fitted.lineHeight) + 22;
-          const barY = innerArea.y + innerArea.h - barH;
-          ctx.fillStyle = "rgba(15, 41, 74, 0.92)";
-          ctx.fillRect(innerArea.x, barY, innerArea.w, barH);
-          let ty = barY + 26;
-          ctx.textAlign = "center";
-          if (activeLabel) {
-            ctx.fillStyle = "#facc15";
-            ctx.font = "800 22px Arial, Helvetica, sans-serif";
-            ctx.fillText(activeLabel, innerArea.x + innerArea.w / 2, ty, innerArea.w - 48);
-            ty += 30;
-          }
-          ctx.fillStyle = "#ffffff";
-          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-          fitted.lines.forEach((l) => {
-            ctx.fillText(l, innerArea.x + innerArea.w / 2, ty);
-            ty += fitted.lineHeight;
-          });
-          ctx.restore();
-        }
-
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
 
       } else if (style === "gradient-overlay") {
@@ -2061,28 +1899,24 @@
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows(frameColor);
 
+        const gradTop = innerArea.y + innerArea.h * 0.45;
+        const gradBot = innerArea.y + innerArea.h;
+        const gFade = ctx.createLinearGradient(0, gradTop, 0, gradBot);
+        gFade.addColorStop(0, "rgba(9, 25, 47, 0)");
+        gFade.addColorStop(0.55, "rgba(9, 25, 47, 0.78)");
+        gFade.addColorStop(1, "rgba(9, 25, 47, 0.96)");
+        ctx.fillStyle = gFade;
+        ctx.fillRect(innerArea.x, gradTop, innerArea.w, gradBot - gradTop);
+
         const tx = innerArea.x + 42;
         const maxTw = innerArea.w - 84;
         ctx.save();
-        const titleSize = isLandscape ? 36 : 40;
-        const titleLineH = titleSize + 7;
-        ctx.font = `900 ${titleSize}px Arial, Helvetica, sans-serif`;
-        const tLines = wrapLines(titleText, maxTw, 3);
-        const fitted = hasDesc
-          ? fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", "Arial, Helvetica, sans-serif", isLandscape ? 14 : 18)
-          : { lines: [], fontSize: 20, lineHeight: 27 };
+        ctx.font = `900 ${isLandscape ? 38 : 42}px Arial, Helvetica, sans-serif`;
+        const tLines = wrapLines(titleText, maxTw, 2);
+        const subLines = wrapLines(descText, maxTw, 2);
 
-        const blockH = 42 + (tLines.length * titleLineH) + (hasDesc ? 8 + fitted.lines.length * fitted.lineHeight : 0) + 22;
-        const gradBot = innerArea.y + innerArea.h;
-        let cy = Math.max(innerArea.y + 24, gradBot - blockH);
-
-        const gradTop = Math.max(innerArea.y, cy - 85);
-        const gFade = ctx.createLinearGradient(0, gradTop, 0, gradBot);
-        gFade.addColorStop(0, "rgba(9, 25, 47, 0)");
-        gFade.addColorStop(0.28, "rgba(9, 25, 47, 0.84)");
-        gFade.addColorStop(1, "rgba(9, 25, 47, 0.97)");
-        ctx.fillStyle = gFade;
-        ctx.fillRect(innerArea.x, gradTop, innerArea.w, gradBot - gradTop);
+        const blockH = 42 + tLines.length * 46 + subLines.length * 28 + 26;
+        let cy = gradBot - blockH;
 
         ctx.fillStyle = pal.gold;
         ctx.fillRect(tx, cy, 168, 30);
@@ -2091,26 +1925,21 @@
         ctx.textAlign = "center";
         ctx.fillText(`${dm.day} ${dm.month} ${dm.year}`, tx + 84, cy + 20);
 
-        cy += 64;
+        cy += 66;
         ctx.textAlign = "left";
         ctx.fillStyle = "#ffffff";
-        ctx.font = `900 ${titleSize}px Arial, Helvetica, sans-serif`;
+        ctx.font = `900 ${isLandscape ? 38 : 42}px Arial, Helvetica, sans-serif`;
         tLines.forEach((line) => {
           ctx.fillText(line, tx, cy);
-          cy += titleLineH;
+          cy += 46;
         });
 
-        if (hasDesc) {
-          cy += 4;
-          ctx.fillStyle = "#f1f5f9";
-          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-          fitted.lines.forEach((line) => {
-            if (cy < gradBot - 10) {
-              ctx.fillText(line, tx, cy);
-              cy += fitted.lineHeight;
-            }
-          });
-        }
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "400 20px Arial, Helvetica, sans-serif";
+        subLines.forEach((line) => {
+          ctx.fillText(line, tx, cy);
+          cy += 28;
+        });
         ctx.restore();
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
@@ -2126,7 +1955,7 @@
         const margin = Math.max(pad, 36);
 
         if (isLandscape) {
-          const photoW = Math.round((W - margin * 3) * 0.54);
+          const photoW = Math.round((W - margin * 3) * 0.56);
           const photoH = workH - margin * 2;
           ctx.save();
           ctx.fillStyle = "#ffffff";
@@ -2149,53 +1978,38 @@
 
           ctx.textAlign = "left";
           ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-          ctx.font = "900 32px Arial, Helvetica, sans-serif";
-          const hLines = wrapLines(titleText, rw, 5);
-          let ty = margin + 82;
-          hLines.forEach((line) => { ctx.fillText(line, rx, ty); ty += 39; });
+          ctx.font = "900 34px Arial, Helvetica, sans-serif";
+          const hLines = wrapLines(titleText, rw, 4);
+          let ty = margin + 84;
+          hLines.forEach((line) => { ctx.fillText(line, rx, ty); ty += 42; });
 
           ctx.fillStyle = pal.gold;
-          ctx.fillRect(rx, ty - 14, 90, 5);
-          ty += 20;
+          ctx.fillRect(rx, ty - 16, 90, 5);
+          ty += 22;
 
-          if (hasDesc) {
-            const availTextH = workH - ty - 18;
-            const maxLines = Math.max(6, Math.floor(availTextH / 22));
-            const fitted = fitParagraphLines(descText, rw, 20, 14, "400", "Arial, Helvetica, sans-serif", maxLines);
-            ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
-            ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-            fitted.lines.forEach((line) => {
-              if (ty < workH - 14) { ctx.fillText(line, rx, ty); ty += fitted.lineHeight; }
-            });
-          }
+          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.92)";
+          ctx.font = "400 20px Arial, Helvetica, sans-serif";
+          const bLines = wrapLines(descText, rw, 10);
+          bLines.forEach((line) => {
+            if (ty < workH - 24) { ctx.fillText(line, rx, ty); ty += 29; }
+          });
           ctx.restore();
         } else {
-          const maxTw = W - margin * 2;
-          ctx.save();
-          ctx.font = "900 32px Arial, Helvetica, sans-serif";
-          const tLines = wrapLines(titleText, maxTw, 3);
-          const fitted = hasDesc
-            ? fitParagraphLines(descText, maxTw, 20, 15, "400", "Arial, Helvetica, sans-serif", 14)
-            : { lines: [], fontSize: 20, lineHeight: 27 };
-          const textBlockH = (tLines.length * 39) + (hasDesc ? 14 + fitted.lines.length * fitted.lineHeight : 0) + 28;
-          const photoH = Math.max(Math.round(workH * 0.36), workH - margin * 2 - textBlockH);
-
-          scene = buildCellsInArea({ x: margin, y: margin, w: maxTw, h: photoH });
+          const photoH = Math.round(workH * 0.54);
+          scene = buildCellsInArea({ x: margin, y: margin, w: W - margin * 2, h: photoH });
           scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
           drawDividersAndShadows("#ffffff");
 
-          let ty = margin + photoH + 42;
+          let ty = margin + photoH + 46;
+          ctx.save();
           ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-          ctx.font = "900 32px Arial, Helvetica, sans-serif";
-          tLines.forEach((line) => { ctx.fillText(line, margin, ty); ty += 39; });
-          if (hasDesc) {
-            ty += 4;
-            ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.94)";
-            ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-            fitted.lines.forEach((line) => {
-              if (ty < workH - 14) { ctx.fillText(line, margin, ty); ty += fitted.lineHeight; }
-            });
-          }
+          ctx.font = "900 34px Arial, Helvetica, sans-serif";
+          wrapLines(titleText, W - margin * 2, 2).forEach((line) => { ctx.fillText(line, margin, ty); ty += 42; });
+          ctx.fillStyle = pal.light ? "#334155" : "rgba(255,255,255,0.92)";
+          ctx.font = "400 21px Arial, Helvetica, sans-serif";
+          wrapLines(descText, W - margin * 2, 7).forEach((line) => {
+            if (ty < workH - 24) { ctx.fillText(line, margin, ty); ty += 30; }
+          });
           ctx.restore();
         }
 
@@ -2217,8 +2031,7 @@
         });
         ctx.restore();
 
-        const m = Math.max(pad, 40);
-        const maxTw = W - m * 2;
+        const m = Math.max(pad, 44);
         ctx.save();
         ctx.fillStyle = pal.gold;
         ctx.fillRect(m, m, 160, 32);
@@ -2229,40 +2042,34 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-        const headSize = isLandscape ? 34 : 40;
-        const headLineH = headSize + 7;
-        ctx.font = `900 ${headSize}px Arial, Helvetica, sans-serif`;
-        const headLines = wrapLines(titleText.toUpperCase(), maxTw, 3);
-        let curY = m + 72;
-        headLines.forEach((line) => { ctx.fillText(line, m, curY); curY += headLineH; });
-
-        const fitted = hasDesc
-          ? fitParagraphLines(descText, maxTw, isLandscape ? 20 : 22, 15, "400", "Arial, Helvetica, sans-serif", isLandscape ? 12 : 16)
-          : { lines: [], fontSize: 20, lineHeight: 27 };
-        const descBlockH = hasDesc ? (fitted.lines.length * fitted.lineHeight + 34) : 12;
-
-        const frameY = curY + 6;
-        const minPhotoH = Math.round((H - footerH) * 0.36);
-        const frameH = Math.max(minPhotoH, H - footerH - frameY - descBlockH - 14);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(m - 8, frameY - 8, maxTw + 16, frameH + 16);
+        ctx.font = `900 ${isLandscape ? 36 : 42}px Arial, Helvetica, sans-serif`;
+        const headLines = wrapLines(titleText.toUpperCase(), W - m * 2, 2);
+        let curY = m + 76;
+        headLines.forEach((line) => { ctx.fillText(line, m, curY); curY += isLandscape ? 44 : 50; });
         ctx.restore();
 
-        scene = buildCellsInArea({ x: m, y: frameY, w: maxTw, h: frameH });
+        const frameY = curY + 8;
+        const availH = H - footerH - frameY - m;
+        const frameRatio = arePhotosMostlyLandscape() ? (isLandscape ? 0.68 : 0.56) : 0.64;
+        const frameH = Math.round(availH * frameRatio);
+
+        ctx.save();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(m - 8, frameY - 8, W - m * 2 + 16, frameH + 16);
+        ctx.restore();
+
+        scene = buildCellsInArea({ x: m, y: frameY, w: W - m * 2, h: frameH });
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows("#ffffff");
 
-        if (hasDesc) {
-          ctx.save();
-          ctx.fillStyle = pal.light ? "#1e293b" : "rgba(255,255,255,0.96)";
-          ctx.font = `400 ${fitted.fontSize}px Arial, Helvetica, sans-serif`;
-          let textY = frameY + frameH + 36;
-          fitted.lines.forEach((line) => {
-            if (textY < H - footerH - 12) { ctx.fillText(line, m, textY); textY += fitted.lineHeight; }
-          });
-          ctx.restore();
-        }
+        ctx.save();
+        ctx.fillStyle = pal.light ? "#1e293b" : "rgba(255,255,255,0.95)";
+        ctx.font = `400 ${isLandscape ? 21 : 24}px Arial, Helvetica, sans-serif`;
+        let textY = frameY + frameH + 40;
+        wrapLines(descText, W - m * 2, isLandscape ? 4 : 9).forEach((line) => {
+          if (textY < H - footerH - 16) { ctx.fillText(line, m, textY); textY += isLandscape ? 29 : 34; }
+        });
+        ctx.restore();
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
 
@@ -2270,7 +2077,7 @@
         ctx.fillStyle = pal.light ? "#f8fafc" : pal.bg2;
         ctx.fillRect(0, 0, W, H);
 
-        const m = Math.max(pad, 40);
+        const m = Math.max(pad, 44);
         const bx = W - m - 116, by = m, bw = 116, bh = 122;
         ctx.save();
         ctx.strokeStyle = pal.light ? "#0f294a" : "#ffffff";
@@ -2286,11 +2093,11 @@
 
         ctx.textAlign = "left";
         ctx.fillStyle = pal.light ? "#0f294a" : "#ffffff";
-        ctx.font = `900 ${isLandscape ? 36 : 42}px Georgia, serif`;
+        ctx.font = `900 ${isLandscape ? 38 : 44}px Georgia, serif`;
         let dy = m + 42;
-        wrapLines(titleText.toUpperCase(), W - m * 2 - 140, 3).forEach((line) => {
+        wrapLines(titleText.toUpperCase(), W - m * 2 - 140, 2).forEach((line) => {
           ctx.fillText(line, m, dy);
-          dy += isLandscape ? 44 : 50;
+          dy += isLandscape ? 46 : 52;
         });
 
         const ruleY = Math.max(dy - 8, m + 104);
@@ -2299,30 +2106,21 @@
         ctx.fillStyle = "#16a34a"; ctx.fillRect(m + 200, ruleY, 100, 6);
         ctx.restore();
 
-        const maxTw = W - m * 2;
-        const fitted = hasDesc
-          ? fitParagraphLines(descText, maxTw - 32, isLandscape ? 19 : 21, 14, "italic 700", "Georgia, serif", isLandscape ? 10 : 14)
-          : { lines: [], fontSize: 19, lineHeight: 26 };
-        const quoteBlockH = hasDesc ? (fitted.lines.length * fitted.lineHeight + 28) : 12;
-
-        const pY = ruleY + 22;
-        const minPhotoH = Math.round((H - footerH) * 0.36);
-        const pH = Math.max(minPhotoH, H - footerH - pY - quoteBlockH - 12);
-        scene = buildCellsInArea({ x: m, y: pY, w: maxTw, h: pH });
+        const pY = ruleY + 26;
+        const pH = H - footerH - pY - (isLandscape ? 78 : 115);
+        scene = buildCellsInArea({ x: m, y: pY, w: W - m * 2, h: pH });
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
         drawDividersAndShadows("#ffffff");
 
-        if (hasDesc) {
-          ctx.save();
-          ctx.fillStyle = pal.light ? "#1e293b" : "#f8fafc";
-          ctx.font = `italic 700 ${fitted.fontSize}px Georgia, serif`;
-          ctx.textAlign = "center";
-          let qy = pY + pH + 34;
-          fitted.lines.forEach((line) => {
-            if (qy < H - footerH - 10) { ctx.fillText(line, W / 2, qy, maxTw - 16); qy += fitted.lineHeight; }
-          });
-          ctx.restore();
-        }
+        ctx.save();
+        ctx.fillStyle = pal.light ? "#1e293b" : "#f8fafc";
+        ctx.font = `italic 700 ${isLandscape ? 21 : 24}px Georgia, serif`;
+        ctx.textAlign = "center";
+        let qy = pY + pH + 38;
+        wrapLines(descText, W - m * 2, 2).forEach((line) => {
+          if (qy < H - footerH - 12) { ctx.fillText(line, W / 2, qy); qy += 30; }
+        });
+        ctx.restore();
 
         if (showFooter) drawInstitutionalFooter(H - footerH, footerH, pal.accent);
 
@@ -2339,16 +2137,7 @@
           ctx.restore();
         }
 
-        const evDate = formatDisplayDate(eventDateInput.value);
-        const bannerFullText = hasDesc
-          ? `${titleText} — ${descText} | ${INSTITUTE_BANNER} (${evDate}) • ${OFFICIAL_SITE}`
-          : `${titleText} | ${INSTITUTE_BANNER} (${evDate}) • ${OFFICIAL_SITE}`;
-        ctx.save();
-        ctx.font = "bold 21px Arial, Helvetica, sans-serif";
-        const bannerLines = showFooter ? wrapLines(bannerFullText, W - 72, 4) : [];
-        ctx.restore();
-
-        const bandH = showFooter ? Math.max(76, bannerLines.length * 28 + 24) : 0;
+        const bandH = showFooter ? 78 : 0;
         const A = { x: pad, y: pad, w: W - 2 * pad, h: H - bandH - 2 * pad };
         scene = buildCellsInArea(A);
         scene.cells.forEach((c) => drawPhoto(activePhotos[c.i], c));
@@ -2358,16 +2147,14 @@
           ctx.fillStyle = $("bandColor").value;
           ctx.fillRect(0, H - bandH, W, bandH);
           ctx.save();
-          ctx.font = "bold 21px Arial, Helvetica, sans-serif";
+          ctx.font = "bold 25px Arial, Helvetica, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillStyle = $("labelColor").value;
-          const totalTextH = bannerLines.length * 28;
-          let by = H - bandH + (bandH - totalTextH) / 2 + 14;
-          bannerLines.forEach((line) => {
-            ctx.fillText(line, W / 2, by, W - 48);
-            by += 28;
-          });
+          const evDate = formatDisplayDate(eventDateInput.value);
+          let t = `${titleText}  |  ${INSTITUTE_BANNER} (${evDate})  •  ${OFFICIAL_SITE}`;
+          while (ctx.measureText(t).width > W - 60 && t.length > 4) t = t.slice(0, -2) + "…";
+          ctx.fillText(t, W / 2, H - bandH / 2);
           ctx.restore();
         }
       }
@@ -2426,41 +2213,15 @@
       box.innerHTML = "";
       updateCollageSelectionSummary();
       photos.forEach((p, i) => {
-        const isPreviewing = previewPhotoIdx === i;
         const d = document.createElement("div");
-        d.className = "thumb-card " + (p.inCollage ? "in-collage" : "gallery-only") + (isPreviewing ? " being-previewed" : "");
-        const gs = p.galleryStyle || "inherit";
-        const tm = p.textMode || "main";
+        d.className = "thumb-card " + (p.inCollage ? "in-collage" : "gallery-only");
         d.innerHTML =
           '<img alt="Photo ' + (i + 1) + '">' +
           '<label class="collage-check-row"><input type="checkbox" class="in-collage-chk"' + (p.inCollage ? " checked" : "") + ' /> ' +
-          (p.inCollage ? "Included in Collage / Cover" : "Gallery Only (Independent Slide)") + '</label>' +
-          (!p.inCollage ? (
-            '<div class="gallery-tpl-wrap">' +
-            '<label>1. Slide Template</label>' +
-            '<select class="gallery-tpl-select" data-idx="' + i + '">' +
-              '<option value="inherit"' + (gs === "inherit" ? " selected" : "") + '>Same as Cover Template</option>' +
-              '<option value="raw-photo"' + (gs === "raw-photo" ? " selected" : "") + '>Plain Photo Only (No Template)</option>' +
-              '<option value="free-frame"' + (gs === "free-frame" ? " selected" : "") + '>Free Collage with Frame</option>' +
-              '<option value="gradient-overlay"' + (gs === "gradient-overlay" ? " selected" : "") + '>Modern Gradient Overlay</option>' +
-              '<option value="split-editorial"' + (gs === "split-editorial" ? " selected" : "") + '>Editorial Split Card</option>' +
-              '<option value="news-poster"' + (gs === "news-poster" ? " selected" : "") + '>Event News Poster</option>' +
-              '<option value="day-poster"' + (gs === "day-poster" ? " selected" : "") + '>Commemorative Day Poster</option>' +
-              '<option value="collage"' + (gs === "collage" ? " selected" : "") + '>Classic Banner</option>' +
-            '</select>' +
-            '<label>2. Write-Up Text on This Slide</label>' +
-            '<select class="gallery-text-mode-select">' +
-              '<option value="none"' + (tm === "none" ? " selected" : "") + '>No Write-Up Text (Clean Photo)</option>' +
-              '<option value="main"' + (tm === "main" ? " selected" : "") + '>Include Main Event Write-Up</option>' +
-              '<option value="custom"' + (tm === "custom" ? " selected" : "") + '>Custom Write-Up for This Photo</option>' +
-            '</select>' +
-            (tm === "custom" ? '<textarea class="gallery-custom-text" placeholder="Type custom write-up text for this slide...">' + (p.customText || "").replace(/</g, "&lt;") + '</textarea>' : '') +
-            '</div>'
-          ) : '') +
+          (p.inCollage ? "Included in Collage / Cover" : "Gallery Only (Not in Collage)") + '</label>' +
           '<div class="name"></div>' +
-          '<input type="text" class="photo-label-input" placeholder="Slide Title / Label (e.g. Principal\'s Speech)" />' +
+          '<input type="text" class="photo-label-input" placeholder="Label (e.g. Principal\'s Speech)" />' +
           '<div class="row" style="margin-bottom:6px;">' +
-          '<button type="button" class="btn-mini ' + (isPreviewing ? 'preview-active' : 'primary') + '" data-a="preview" title="Preview this slide on canvas">' + (isPreviewing ? 'Viewing' : 'Preview') + '</button>' +
           '<button type="button" class="btn-mini" data-a="left" title="Move earlier"' + (i === 0 ? " disabled" : "") + '>◀</button>' +
           '<button type="button" class="btn-mini" data-a="right" title="Move later"' + (i === photos.length - 1 ? " disabled" : "") + '>▶</button>' +
           '<button type="button" class="btn-mini" data-a="centre" title="Reset position and zoom">Centre</button>' +
@@ -2479,69 +2240,24 @@
             return;
           }
           p.inCollage = chk.checked;
-          if (!p.inCollage) {
-            previewPhotoIdx = i;
-          } else if (previewPhotoIdx === i) {
-            previewPhotoIdx = null;
-          }
           draw();
           renderThumbs();
         });
-
-        const tplSelect = d.querySelector(".gallery-tpl-select");
-        if (tplSelect) {
-          tplSelect.addEventListener("change", (e) => {
-            p.galleryStyle = e.target.value;
-            previewPhotoIdx = i;
-            draw();
-            renderThumbs();
-          });
-        }
-
-        const txtModeSelect = d.querySelector(".gallery-text-mode-select");
-        if (txtModeSelect) {
-          txtModeSelect.addEventListener("change", (e) => {
-            p.textMode = e.target.value;
-            previewPhotoIdx = i;
-            draw();
-            renderThumbs();
-          });
-        }
-
-        const customTxtArea = d.querySelector(".gallery-custom-text");
-        if (customTxtArea) {
-          customTxtArea.addEventListener("input", (e) => {
-            p.customText = e.target.value;
-            if (previewPhotoIdx === i) draw();
-          });
-        }
 
         const labelInp = d.querySelector(".photo-label-input");
         labelInp.value = p.label || "";
         labelInp.addEventListener("input", (e) => {
           p.label = e.target.value;
-          if (previewPhotoIdx === i) draw();
         });
 
         d.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
           const a = btn.dataset.a;
-          if (a === "preview") {
-            previewPhotoIdx = (previewPhotoIdx === i) ? null : i;
-          } else if (a === "left" && i > 0) {
-            swap(i, i - 1);
-            if (previewPhotoIdx === i) previewPhotoIdx = i - 1;
-            else if (previewPhotoIdx === i - 1) previewPhotoIdx = i;
-          } else if (a === "right" && i < photos.length - 1) {
-            swap(i, i + 1);
-            if (previewPhotoIdx === i) previewPhotoIdx = i + 1;
-            else if (previewPhotoIdx === i + 1) previewPhotoIdx = i;
-          } else if (a === "centre") {
-            p.fx = 0.5; p.fy = 0.5; p.zoom = 1;
-          } else if (a === "remove") {
+          if (a === "left" && i > 0) swap(i, i - 1);
+          else if (a === "right" && i < photos.length - 1) swap(i, i + 1);
+          else if (a === "centre") { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; }
+          else if (a === "remove") {
             if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url);
             photos.splice(i, 1);
-            if (previewPhotoIdx === i) previewPhotoIdx = null;
-            else if (previewPhotoIdx !== null && previewPhotoIdx > i) previewPhotoIdx--;
             if (photos.length && !photos.some((x) => x.inCollage)) photos[0].inCollage = true;
             $("collageStudio").classList.toggle("hidden", photos.length === 0);
           }
@@ -2581,19 +2297,17 @@
       if (di >= 0) { drag = { type: "div", div: di, d: scene.dividers[di] }; canvas.setPointerCapture(e.pointerId); return; }
       const c = hitCell(q);
       if (!c) return;
-      drag = (dragMode() === "swap" && previewPhotoIdx === null)
-        ? { type: "swap", i: c.i, target: c.i, q }
-        : { type: "pan", i: c.i, x: q.x, y: q.y };
+      drag = dragMode() === "swap" ? { type: "swap", i: c.i, target: c.i, q } : { type: "pan", i: c.i, x: q.x, y: q.y };
       canvas.setPointerCapture(e.pointerId);
       draw();
     });
 
     canvas.addEventListener("pointermove", (e) => {
       const q = pt(e);
-      const activePhotos = activeCanvasPhotos();
+      const activePhotos = collagePhotos();
       if (!drag) {
         const di = hitDivider(q), c = di < 0 ? hitCell(q) : null, nh = { div: di };
-        canvas.style.cursor = di >= 0 ? "col-resize" : c ? ((dragMode() === "swap" && previewPhotoIdx === null) ? "move" : "grab") : "default";
+        canvas.style.cursor = di >= 0 ? "col-resize" : c ? (dragMode() === "swap" ? "move" : "grab") : "default";
         if ((hover && hover.div) !== di) { hover = nh; draw(); }
         return;
       }
@@ -2633,7 +2347,7 @@
     function endDrag() {
       if (!drag) return;
       if (drag.type === "swap" && drag.target != null && drag.target !== drag.i) {
-        const activePhotos = activeCanvasPhotos();
+        const activePhotos = collagePhotos();
         const realA = photos.indexOf(activePhotos[drag.i]);
         const realB = photos.indexOf(activePhotos[drag.target]);
         if (realA >= 0 && realB >= 0) swap(realA, realB);
@@ -2652,7 +2366,7 @@
       const c = hitCell(pt(e));
       if (!c) return;
       e.preventDefault();
-      const activePhotos = activeCanvasPhotos();
+      const activePhotos = collagePhotos();
       const p = activePhotos[c.i];
       if (!p) return;
       p.zoom = clamp(p.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06), 1, 3);
@@ -2674,7 +2388,7 @@
       if (photos.length) draw();
     });
 
-    ["orientation", "posterTheme", "layout", "shape", "strength", "fit", "frameWidth", "gap", "gapColor", "labelColor", "bandColor", "showFooterStrip", "includeCoverText", "titleInput", "eventDateInput", "descInput"].forEach((id) => {
+    ["orientation", "posterTheme", "layout", "shape", "strength", "fit", "frameWidth", "gap", "gapColor", "labelColor", "bandColor", "showFooterStrip", "titleInput", "eventDateInput", "descInput"].forEach((id) => {
       $(id).addEventListener("input", () => { if (photos.length) draw(); });
     });
     $("trim").addEventListener("change", () => { photos.forEach(applyBox); draw(); renderThumbs(); });
@@ -2684,7 +2398,6 @@
     $("resetStudioBtn").addEventListener("click", () => {
       widthMode = "smart";
       heroFrac = 0.58;
-      previewPhotoIdx = null;
       photos.forEach((p) => { p.fx = 0.5; p.fy = 0.5; p.zoom = 1; applyBox(p); });
       draw();
       renderThumbs();
@@ -2693,13 +2406,12 @@
     $("clearPhotosBtn").addEventListener("click", () => {
       photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
       photos = [];
-      previewPhotoIdx = null;
       $("collageStudio").classList.add("hidden");
       draw();
       renderThumbs();
     });
 
-    /* ================= Export & Per-Photo Template Compression ================= */
+    /* ================= Export & Firestore Compression ================= */
     function compressIndividualPhoto(p, maxDim = 960, quality = 0.74) {
       const b = p.box;
       const c = document.createElement("canvas");
@@ -2716,8 +2428,6 @@
 
     function exportCleanCollageDataUrl() {
       if (!photos.length) return "";
-      const savedPreview = previewPhotoIdx;
-      previewPhotoIdx = null;
       draw(true);
       let quality = 0.84;
       let dataUrl = canvas.toDataURL("image/jpeg", quality);
@@ -2725,35 +2435,8 @@
         quality -= 0.1;
         dataUrl = canvas.toDataURL("image/jpeg", quality);
       }
-      previewPhotoIdx = savedPreview;
       draw(false);
       return dataUrl;
-    }
-
-    function exportGalleryPhotosWithTemplates(qualityOverride = null) {
-      if (!photos.length) return [];
-      const savedPreview = previewPhotoIdx;
-      const maxDim = photos.length > 4 ? 760 : photos.length > 2 ? 860 : 980;
-      const rawQ = qualityOverride || (photos.length > 4 ? 0.62 : photos.length > 2 ? 0.68 : 0.76);
-
-      const results = photos.map((p, idx) => {
-        if (p.inCollage) {
-          return compressIndividualPhoto(p, maxDim, rawQ);
-        }
-        previewPhotoIdx = idx;
-        draw(true);
-        let q = qualityOverride || 0.78;
-        let url = canvas.toDataURL("image/jpeg", q);
-        while (url.length > 200000 && q > 0.42) {
-          q -= 0.1;
-          url = canvas.toDataURL("image/jpeg", q);
-        }
-        return url;
-      });
-
-      previewPhotoIdx = savedPreview;
-      draw(false);
-      return results;
     }
 
     /* ================= Shareable Links & Social / WhatsApp Helpers ================= */
@@ -2822,10 +2505,11 @@
       });
     }
 
-    async function shareEventToSocial(item, photoSources, photoIdx = null) {
+    // Always shares the Story Link (no ?photo= parameter when sharing from the cover/collage)
+    async function shareEventToSocial(item, photoSources, photoIdx = 0) {
       const displayDate = formatDisplayDate(item.eventDate);
       const deepLink = getEventShareUrl(item.id, photoIdx);
-      const shareText = `${item.title}\n📅 ${displayDate} — ${INSTITUTE_BANNER}\n\n${item.description}\n\n🔗 View event & photos: ${deepLink}`;
+      const shareText = `${item.title}\n📅 ${displayDate} — ${INSTITUTE_BANNER}\n\n${item.description}\n\n🔗 Read story & view collage: ${deepLink}`;
 
       try {
         if (photoSources.length && navigator.canShare) {
@@ -2854,7 +2538,7 @@
         if (err && err.name === "AbortError") return;
       }
 
-      await copyTextToClipboard(shareText, "Event caption & link copied! Downloading photo so you can attach it on Facebook/Instagram.");
+      await copyTextToClipboard(shareText, "Event caption & link copied! Downloading collage so you can attach it on Facebook/Instagram.");
       if (photoSources.length) {
         const a = document.createElement("a");
         a.href = photoSources[0];
@@ -2863,10 +2547,10 @@
       }
     }
 
-    async function shareToWhatsAppWithPhotos(item, photoSources, photoIdx = null) {
+    async function shareToWhatsAppWithPhotos(item, photoSources, photoIdx = 0) {
       const displayDate = formatDisplayDate(item.eventDate);
       const deepLink = getEventShareUrl(item.id, photoIdx);
-      const caption = `*${item.title}*\n📅 ${displayDate}\n${INSTITUTE_BANNER}\n\n${item.description}\n\n🔗 View event & photos: ${deepLink}`;
+      const caption = `*${item.title}*\n📅 ${displayDate}\n${INSTITUTE_BANNER}\n\n${item.description}\n\n🔗 Read story & view collage: ${deepLink}`;
 
       try {
         if (photoSources.length && navigator.canShare) {
@@ -2886,7 +2570,7 @@
         try {
           const pngBlob = await dataUrlToPngBlob(photoSources[0]);
           await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
-          showToast("Photo copied to clipboard! Press Ctrl+V in WhatsApp to attach the photo.", 6500);
+          showToast("Collage copied to clipboard! Press Ctrl+V in WhatsApp to attach.", 6500);
         } catch (err) {
           showToast("Opening WhatsApp (use 'Download JPG' to attach image on desktop).", 5000);
         }
@@ -2947,12 +2631,14 @@
       let labelsToSave = [];
 
       if (photos.length > 0) {
+        let maxDim = photos.length > 4 ? 760 : photos.length > 2 ? 860 : 980;
+        let indivQuality = photos.length > 4 ? 0.62 : photos.length > 2 ? 0.68 : 0.76;
+        let individualPhotoUrls = photos.map((p) => compressIndividualPhoto(p, maxDim, indivQuality));
         const cleanCollageUrl = exportCleanCollageDataUrl();
-        let individualPhotoUrls = exportGalleryPhotosWithTemplates();
 
         let totalSize = cleanCollageUrl.length + individualPhotoUrls.reduce((s, u) => s + u.length, 0);
         if (totalSize > 880000) {
-          individualPhotoUrls = exportGalleryPhotosWithTemplates(0.48);
+          individualPhotoUrls = photos.map((p) => compressIndividualPhoto(p, 620, 0.52));
         }
         finalImage = cleanCollageUrl;
         photosToSave = individualPhotoUrls;
@@ -3001,11 +2687,10 @@
           aiStatus.textContent = "";
           photos.forEach((p) => { if (p.url && p.url.startsWith("blob:")) URL.revokeObjectURL(p.url); });
           photos = [];
-          previewPhotoIdx = null;
           $("collageStudio").classList.add("hidden");
           formStatus.textContent = "Published successfully!";
         }
-        await fetchUpdates();
+        await fetchUpdatesPage(true);
       } catch (err) {
         alert((editingDocId ? "Save failed: " : "Publish failed: ") + err.message);
         formStatus.textContent = "Error: " + err.message;
@@ -3014,7 +2699,7 @@
       }
     });
 
-    /* ================= Feed & Full-Screen Photo Lightbox ================= */
+    /* ================= Fast Paginated Feed & Instant Deep-Link Loader ================= */
     monthFilter.addEventListener("change", () => {
       resetFilterBtn.classList.toggle("hidden", !monthFilter.value);
       renderUpdatesFeed();
@@ -3026,31 +2711,87 @@
       renderUpdatesFeed();
     });
 
-    async function fetchUpdates() {
+    loadMoreBtn.addEventListener("click", () => {
+      fetchUpdatesPage(false);
+    });
+
+    function normalizeDocData(docSnap) {
+      const d = docSnap.data();
+      const fallbackDate = d.createdAt?.toDate
+        ? new Date(d.createdAt.toDate().getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+        : "1970-01-01";
+      return { id: docSnap.id, ...d, eventDate: d.eventDate || fallbackDate };
+    }
+
+    async function fetchSingleEventInstant(targetId, photoIdx = 0) {
       try {
-        const snap = await getDocs(collection(db, "updates"));
-        allUpdatesCache = snap.docs.map((docSnap) => {
-          const d = docSnap.data();
-          const fallbackDate = d.createdAt?.toDate
-            ? new Date(d.createdAt.toDate().getTime() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
-            : "1970-01-01";
-          return { id: docSnap.id, ...d, eventDate: d.eventDate || fallbackDate };
+        const snap = await getDoc(doc(db, "updates", targetId));
+        if (!snap.exists()) return false;
+        const item = normalizeDocData(snap);
+        if (!allUpdatesCache.some((x) => x.id === item.id)) {
+          allUpdatesCache.unshift(item);
+          renderUpdatesFeed();
+        }
+        // Open directly in Story + Collage View (startInPhotoOnly = false)
+        openLightbox(item, photoIdx, false, false);
+        return true;
+      } catch (err) {
+        console.error("Single event fetch failed:", err);
+        return false;
+      }
+    }
+
+    async function fetchUpdatesPage(reset = false) {
+      if (isLoadingPage) return;
+      isLoadingPage = true;
+      loadMoreBtn.disabled = true;
+      if (reset) {
+        allUpdatesCache = [];
+        lastVisibleDoc = null;
+        hasMoreDocs = false;
+        statusBar.textContent = "Loading latest updates...";
+      } else {
+        loadMoreBtn.textContent = "Loading...";
+      }
+
+      try {
+        let q;
+        if (lastVisibleDoc) {
+          q = query(
+            collection(db, "updates"),
+            orderBy("eventDate", "desc"),
+            startAfter(lastVisibleDoc),
+            limit(PAGE_SIZE)
+          );
+        } else {
+          q = query(
+            collection(db, "updates"),
+            orderBy("eventDate", "desc"),
+            limit(PAGE_SIZE)
+          );
+        }
+
+        const snap = await getDocs(q);
+        const newItems = snap.docs.map(normalizeDocData);
+
+        newItems.forEach((item) => {
+          if (!allUpdatesCache.some((existing) => existing.id === item.id)) {
+            allUpdatesCache.push(item);
+          }
         });
 
         allUpdatesCache.sort((a, b) => (b.eventDate || "").localeCompare(a.eventDate || ""));
-        renderUpdatesFeed();
+        lastVisibleDoc = snap.docs.length > 0 ? snap.docs[snap.docs.length - 1] : lastVisibleDoc;
+        hasMoreDocs = snap.docs.length === PAGE_SIZE;
 
-        const params = new URLSearchParams(window.location.search);
-        const targetId = params.get("id");
-        if (targetId) {
-          const found = allUpdatesCache.find((item) => item.id === targetId);
-          if (found) {
-            const photoIdx = parseInt(params.get("photo") || "0", 10) || 0;
-            openLightbox(found, photoIdx, false);
-          }
-        }
+        renderUpdatesFeed();
       } catch (err) {
         statusBar.textContent = "Could not load updates: " + err.message;
+      } finally {
+        isLoadingPage = false;
+        loadMoreBtn.disabled = false;
+        loadMoreBtn.textContent = "Load Older Updates";
+        loadMoreWrap.classList.toggle("hidden", !hasMoreDocs);
       }
     }
 
@@ -3091,11 +2832,11 @@
 
       updatesGrid.innerHTML = "";
       if (!filtered.length) {
-        statusBar.textContent = selectedMonth ? `No updates found for ${selectedMonth}.` : "No updates published yet.";
+        statusBar.textContent = selectedMonth ? `No loaded updates found for ${selectedMonth}. Click "Load Older Updates" to search further.` : "No updates published yet.";
         return;
       }
 
-      statusBar.textContent = `Showing ${filtered.length} date-wise update(s)`;
+      statusBar.textContent = `Showing ${filtered.length} latest update(s)`;
 
       filtered.forEach((item) => {
         const displayDate = formatDisplayDate(item.eventDate);
@@ -3108,7 +2849,7 @@
           ${item.imageUrl ? `
             <div class="card-img-wrap">
               <img src="${item.imageUrl}" alt="${item.title}" loading="lazy" />
-              <span class="photo-count-badge">${indivCount > 1 ? `Tap to view full + ${indivCount} photos` : "Tap to view full"}</span>
+              <span class="photo-count-badge">${indivCount > 1 ? `View story & ${indivCount} photos` : "Tap to view full"}</span>
             </div>
           ` : ""}
           <div class="card-body">
@@ -3116,9 +2857,9 @@
             <div class="card-title">${item.title || "Update"}</div>
             <div class="card-text">${item.description || ""}</div>
             <div class="card-actions">
-              <button type="button" class="btn btn-social share-social-btn" title="Share event & photos to Facebook, Instagram, or other apps">Share Event</button>
+              <button type="button" class="btn btn-social share-social-btn" title="Share event story & collage to Facebook, Instagram, or other apps">Share Story</button>
               <button type="button" class="btn btn-wa wa-share-btn">WhatsApp</button>
-              <button type="button" class="btn btn-secondary copy-link-btn" title="Copy direct link to this event">Copy Link</button>
+              <button type="button" class="btn btn-secondary copy-link-btn" title="Copy direct link to this event story">Copy Link</button>
               ${gallery.length > 1 ? `<button type="button" class="btn btn-secondary view-photos-btn">Photos (${indivCount})</button>` : ""}
               ${isEditor ? `<button type="button" class="btn btn-edit edit-btn">Edit</button>` : ""}
               ${isEditor ? `<button type="button" class="btn btn-danger delete-btn">Delete</button>` : ""}
@@ -3126,11 +2867,12 @@
           </div>
         `;
 
+        // Open in Story + Collage view (not photo-only) by default
         const imgWrap = card.querySelector(".card-img-wrap");
-        if (imgWrap) imgWrap.addEventListener("click", () => openLightbox(item, 0, true));
+        if (imgWrap) imgWrap.addEventListener("click", () => openLightbox(item, 0, true, false));
 
         const viewBtn = card.querySelector(".view-photos-btn");
-        if (viewBtn) viewBtn.addEventListener("click", () => openLightbox(item, 0, true));
+        if (viewBtn) viewBtn.addEventListener("click", () => openLightbox(item, 0, true, false));
 
         card.querySelector(".share-social-btn").addEventListener("click", () => {
           const allPics = gallery.map((g) => g.src);
@@ -3138,13 +2880,14 @@
         });
 
         card.querySelector(".wa-share-btn").addEventListener("click", () => {
-          const twoPics = gallery.slice(0, 2).map((g) => g.src);
-          shareToWhatsAppWithPhotos(item, twoPics, 0);
+          // Send the collage/cover first so the WhatsApp share highlights the collage + story link
+          const coverPic = gallery.slice(0, 1).map((g) => g.src);
+          shareToWhatsAppWithPhotos(item, coverPic, 0);
         });
 
         card.querySelector(".copy-link-btn").addEventListener("click", () => {
-          const eventUrl = getEventShareUrl(item.id);
-          copyTextToClipboard(eventUrl, `Event link copied: ${eventUrl}`);
+          const eventUrl = getEventShareUrl(item.id, 0);
+          copyTextToClipboard(eventUrl, `Story link copied: ${eventUrl}`);
         });
 
         if (isEditor) {
@@ -3154,7 +2897,7 @@
             if (!confirm("Delete this update?")) return;
             if (editingDocId === item.id) cancelEditingMode(true);
             await deleteDoc(doc(db, "updates", item.id));
-            fetchUpdates();
+            await fetchUpdatesPage(true);
           });
         }
         updatesGrid.appendChild(card);
@@ -3216,7 +2959,7 @@
       const socialBtn = $("modalSocialShareBtn");
       const waBtn = $("modalShareCheckedBtn");
       const count = checkedIndices.size;
-      socialBtn.textContent = count > 1 ? `Share Event & ${count} Photos` : "Share Event & Photo";
+      socialBtn.textContent = count > 1 ? `Share Event & ${count} Photos` : "Share Story & Collage";
       waBtn.textContent = count > 1 ? `WhatsApp (${count} Pics)` : "WhatsApp";
     }
 
@@ -3229,7 +2972,7 @@
       syncGalleryUI();
     }
 
-    function openLightbox(item, initialIndex = 0, fromUserTap = false) {
+    function openLightbox(item, initialIndex = 0, fromUserTap = false, startInPhotoOnly = false) {
       activeModalItem = item;
       const gallery = getGalleryList(item);
       if (!gallery.length) return;
@@ -3290,7 +3033,11 @@
       syncGalleryUI();
       $("lightboxModal").classList.remove("hidden");
 
-      enterTrueFullPhoto(fromUserTap);
+      if (startInPhotoOnly) {
+        enterTrueFullPhoto(fromUserTap);
+      } else {
+        exitTrueFullPhoto();
+      }
     }
 
     function syncGalleryUI() {
@@ -3353,20 +3100,20 @@
       if (!activeModalItem) return;
       const gallery = getGalleryList(activeModalItem);
       const selectedSources = Array.from(checkedIndices).map((i) => gallery[i].src);
-      shareEventToSocial(activeModalItem, selectedSources, viewingPhotoIndex);
+      shareEventToSocial(activeModalItem, selectedSources, 0);
     });
 
     $("modalShareCheckedBtn").addEventListener("click", () => {
       if (!activeModalItem) return;
       const gallery = getGalleryList(activeModalItem);
       const selectedSources = Array.from(checkedIndices).map((i) => gallery[i].src);
-      shareToWhatsAppWithPhotos(activeModalItem, selectedSources, viewingPhotoIndex);
+      shareToWhatsAppWithPhotos(activeModalItem, selectedSources, 0);
     });
 
     $("modalCopyPhotoLinkBtn").addEventListener("click", () => {
       if (!activeModalItem) return;
-      const link = getEventShareUrl(activeModalItem.id, viewingPhotoIndex);
-      copyTextToClipboard(link, `Direct link copied: ${link}`);
+      const link = getEventShareUrl(activeModalItem.id, 0);
+      copyTextToClipboard(link, `Story link copied: ${link}`);
     });
 
     $("modalDownloadBtn").addEventListener("click", () => {
@@ -3384,7 +3131,20 @@
       $("lightboxModal").classList.add("hidden");
     });
 
-    fetchUpdates();
+    // Startup: if opened via a WhatsApp shared link (?id=...), load ONLY that story first for instant display
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const targetId = params.get("id");
+      const photoIdx = parseInt(params.get("photo") || "0", 10) || 0;
+
+      if (targetId) {
+        await fetchSingleEventInstant(targetId, photoIdx);
+        // Load the recent feed lazily in the background
+        fetchUpdatesPage(false);
+      } else {
+        await fetchUpdatesPage(true);
+      }
+    })();
   </script>
 </body>
 </html>
